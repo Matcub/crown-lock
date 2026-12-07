@@ -96,3 +96,8 @@ The sound effects are generated, not recorded. To rebuild them:
 ```bash
 swift Tools/MakeSounds.swift
 ```
+
+## Credits
+
+Built together with [Claude Code](https://claude.com/claude-code),
+Anthropic's coding assistant.
