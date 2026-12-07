@@ -20,6 +20,10 @@ struct AppSettings: Codable, Equatable, Sendable {
     var reminderHour = 19
     var reminderMinute = 0
     var storage: Storage = .iCloud
+    /// Sound effects on the watch, on top of the haptics.
+    var soundEnabled = false
+    /// A late reminder on days a streak would otherwise end.
+    var streakNudgeEnabled = true
     var updatedAt: Date = .distantPast
 
     init() {}
@@ -33,6 +37,9 @@ struct AppSettings: Codable, Equatable, Sendable {
         reminderHour = try container.decodeIfPresent(Int.self, forKey: .reminderHour) ?? defaults.reminderHour
         reminderMinute = try container.decodeIfPresent(Int.self, forKey: .reminderMinute) ?? defaults.reminderMinute
         storage = try container.decodeIfPresent(Storage.self, forKey: .storage) ?? defaults.storage
+        soundEnabled = try container.decodeIfPresent(Bool.self, forKey: .soundEnabled) ?? defaults.soundEnabled
+        streakNudgeEnabled = try container.decodeIfPresent(Bool.self, forKey: .streakNudgeEnabled)
+            ?? defaults.streakNudgeEnabled
         updatedAt = try container.decodeIfPresent(Date.self, forKey: .updatedAt) ?? defaults.updatedAt
     }
 }

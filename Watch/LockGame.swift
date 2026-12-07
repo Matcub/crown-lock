@@ -38,6 +38,16 @@ final class LockGame {
             case .gate(real: false): .directionUp
             }
         }
+
+        var sound: SoundPlayer.Sound? {
+            switch self {
+            case .silent: nil
+            case .warm(real: true): .tickReal
+            case .warm(real: false): .tickDecoy
+            case .gate(real: true): .gateReal
+            case .gate(real: false): .gateDecoy
+            }
+        }
     }
 
     let spec: LockSpec
@@ -89,6 +99,7 @@ final class LockGame {
                 crack()
             } else {
                 play(.start)
+                SoundPlayer.shared.play(.pinSet)
                 updateFeel()
             }
         } else {
@@ -97,6 +108,7 @@ final class LockGame {
                 fail("Too many strikes")
             } else {
                 play(.failure)
+                SoundPlayer.shared.play(.strike)
             }
         }
     }
@@ -121,6 +133,7 @@ final class LockGame {
 
         updateFeel()
         if let haptic = feel.haptic { play(haptic) }
+        if let sound = feel.sound { SoundPlayer.shared.play(sound) }
     }
 
     private func updateFeel() {
@@ -146,6 +159,7 @@ final class LockGame {
         phase = .cracked(seconds: elapsed)
         feel = .silent
         play(.success)
+        SoundPlayer.shared.play(.open)
         switch spec.kind {
         case .level(let level):
             let previousBest = store.progress.records[level]?.seconds
@@ -185,6 +199,7 @@ final class LockGame {
         phase = .failed(reason: reason)
         feel = .silent
         play(.failure)
+        SoundPlayer.shared.play(.fail)
     }
 
     private func play(_ type: WKHapticType) {

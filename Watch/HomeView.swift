@@ -28,6 +28,9 @@ struct HomeView: View {
 
                 moreActions(level: level, achievements: progress.earnedAchievements.count,
                             canReplay: progress.crackedCount > 0)
+
+                Toggle("Sounds", systemImage: "speaker.wave.2", isOn: soundBinding)
+                    .padding(.horizontal, 4)
             }
             .frame(maxWidth: .infinity)
         }
@@ -42,6 +45,14 @@ struct HomeView: View {
             guard !tutorialOffered, !TutorialState.isDone, store.progress.highestLevel == 0 else { return }
             tutorialOffered = true
             activeLock = .tutorial()
+        }
+    }
+
+    private var soundBinding: Binding<Bool> {
+        Binding {
+            store.settings.soundEnabled
+        } set: { isOn in
+            store.updateSettings { $0.soundEnabled = isOn }
         }
     }
 
