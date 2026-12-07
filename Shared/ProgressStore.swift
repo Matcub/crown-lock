@@ -19,6 +19,9 @@ final class ProgressStore: NSObject {
 
     private(set) var progress: GameProgress
     private(set) var settings: AppSettings
+    /// Achievements that just arrived from the other device. The iPhone
+    /// shows them and sets this back to nil.
+    var pendingCelebration: CelebrationBatch?
     /// Whether a paired device is there to sync with. Set by watch sync.
     var isPaired = false
 
@@ -96,6 +99,15 @@ final class ProgressStore: NSObject {
     func apply(_ remote: GameProgress) {
         let merged = progress.merged(with: remote)
         guard merged != progress else { return }
+        #if os(iOS)
+        // Only the watch plays, so anything new here was earned there.
+        let before = Set(progress.earnedAchievements.map(\.id))
+        let fresh = merged.earnedAchievements.filter { !before.contains($0.id) }
+        if !fresh.isEmpty {
+            let waiting = pendingCelebration?.achievements ?? []
+            pendingCelebration = CelebrationBatch(achievements: waiting + fresh)
+        }
+        #endif
         progress = merged
         // Pass the merge on, so whichever side was behind catches up.
         progressChanged()

@@ -45,6 +45,16 @@ struct VaultView: View {
                 .padding()
             }
             .navigationTitle("Vault")
+            .toolbar {
+                // A system toolbar item, so it gets Liquid Glass on its own.
+                if let record = progress.daily(for: today) {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        ShareLink(item: DailyShare.text(for: record, streak: progress.dailyStreak(today: today))) {
+                            Label("Share today's daily", systemImage: "square.and.arrow.up")
+                        }
+                    }
+                }
+            }
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { today = .today() }

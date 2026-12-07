@@ -19,6 +19,9 @@ struct CrownLockApp: App {
                 }
             }
             .environment(store)
+            .sheet(item: $store.pendingCelebration) { batch in
+                CelebrationView(batch: batch)
+            }
         }
         .onChange(of: scenePhase) { _, phase in
             // Picks up iCloud changes and rolls reminders over to the new day.

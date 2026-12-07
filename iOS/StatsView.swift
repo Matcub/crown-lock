@@ -26,6 +26,8 @@ struct StatsView: View {
                     nextAchievementRow(progress, kind: .streak)
                 }
 
+                ProgressCharts(progress: progress)
+
                 Section("Daily locks") {
                     LabeledContent("Current streak", value: "\(progress.dailyStreak()) days")
                     LabeledContent("Best streak", value: "\(progress.bestDailyStreak) days")
