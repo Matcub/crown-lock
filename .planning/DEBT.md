@@ -56,12 +56,14 @@ Largest files instead:
 
 | # | Area | Work | Safety net | Status |
 |---|------|------|------------|--------|
-| 1 | Shared/GameProgress | Fix fresh-install wipe (bug 1) | Characterization tests for `merged(with:)` first | pending |
-| 2 | Shared (logic) | Add a unit-test target: LockRules curve, Achievement milestones, GameProgress merge and streaks, DayKey | — | pending |
-| 3 | Shared/Achievement | Derive "Maximum Security" (211) from `LockRules` instead of hard-coding it | Tests from #2 | pending |
-| 4 | Shared/ProgressStore | Split into extension files (watch sync, iCloud, reminders); no behavior change | Tests from #2 | pending |
-| 5 | Watch/LockGameView | Move the result screen into its own view file | Screenshot before and after | pending |
-| 6 | Tooling | `git init`, install `swiftlint`, rerun `/apple:debt` for real numbers | — | pending |
+| 1 | Shared/GameProgress | Fix fresh-install wipe (bug 1) | Characterization tests for `merged(with:)` first | done 2026-12-07 |
+| 2 | Shared (logic) | Add a unit-test target: LockRules curve, Achievement milestones, GameProgress merge and streaks, DayKey | — | done 2026-12-07 (35 tests) |
+| 3 | Shared/Achievement | Derive "Maximum Security" (211) from `LockRules` instead of hard-coding it | Tests from #2 | done 2026-12-07 |
+| 4 | Shared/ProgressStore | Split into extension files (watch sync, iCloud); no behavior change | Tests from #2 | done 2026-12-07 |
+| 5 | Watch/LockGameView | Move the result screen into its own view file | Build + previews | done 2026-12-07 |
+| 6 | Tooling | `git init`, install `swiftlint`, rerun `/apple:debt` for real numbers | — | git and swiftlint done; rule files still missing (update the SwiftShip plugin) |
+| 7 | Shared/LockSpec | Neighbouring levels shared combinations (374 of 1,000); retries reused the combination | Test added first | done 2026-12-07 |
+| 8 | Everywhere | 32 default SwiftLint findings | Tests from #2 | done 2026-12-07 (0 left) |
 
 **Frozen:** none (no git history to tell).
 
@@ -70,3 +72,4 @@ Largest files instead:
 | Date | Design | Size | Concurrency | Practices | Design debt % | Baseline violations |
 |------|--------|------|-------------|-----------|---------------|---------------------|
 | 2026-12-07 | not measured | not measured | 0 build warnings | not measured | not measured | no baseline |
+| 2026-12-07 (after fixes) | not measured | not measured | 0 build warnings | 0 default SwiftLint findings | not measured | no baseline |
