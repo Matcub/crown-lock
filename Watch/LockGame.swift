@@ -4,9 +4,10 @@ import WatchKit
 
 /// The rules for one attempt at a lock.
 ///
-/// Turn the Crown: far from any gate the dial is silent, inside the warm zone
-/// you feel light clicks, and on a gate you feel a distinct bump. Decoy gates
-/// feel exactly like the real one, so you tap to "set" a pin and risk a strike.
+/// Turn the Crown: far from any gate the dial is silent, and inside a click
+/// zone you feel light ticks. On the real number the tick is stronger; on a
+/// decoy it stays light, so you only know once you're exactly on it. Tapping
+/// a decoy costs a strike.
 @MainActor
 @Observable
 final class LockGame {
@@ -17,35 +18,29 @@ final class LockGame {
     }
 
     /// What the player is feeling right now (shown visually in the simulator,
-    /// which can't play haptics). Near the real number everything is
-    /// stronger than near a decoy, so a careful player can tell them apart.
+    /// which can't play haptics).
     enum Feel: Equatable {
         case silent
-        /// Inside a click zone.
-        case warm(real: Bool)
+        /// Inside a click zone. Feels the same near the real number and a decoy.
+        case warm
         /// Exactly on a gate.
         case gate(real: Bool)
 
-        /// watchOS has no haptic strength setting, so strength comes from
-        /// picking stronger built-in patterns. Decoys keep the original light
-        /// click and bump; the real number gets the stronger ones.
+        /// Single ticks only: no buzz, no double tap. watchOS has no strength
+        /// setting, so the stronger tick is the firmer `.start` tap.
         var haptic: WKHapticType? {
             switch self {
             case .silent: nil
-            case .warm(real: true): .start
-            case .warm(real: false): .click
-            case .gate(real: true): .notification
-            case .gate(real: false): .directionUp
+            case .warm, .gate(real: false): .click
+            case .gate(real: true): .start
             }
         }
 
         var sound: SoundPlayer.Sound? {
             switch self {
             case .silent: nil
-            case .warm(real: true): .tickReal
-            case .warm(real: false): .tickDecoy
-            case .gate(real: true): .gateReal
-            case .gate(real: false): .gateDecoy
+            case .warm, .gate(real: false): .tickLight
+            case .gate(real: true): .tickStrong
             }
         }
     }
@@ -148,7 +143,7 @@ final class LockGame {
         if nearest == 0 {
             feel = .gate(real: real)
         } else if nearest <= spec.rules.warmZone {
-            feel = .warm(real: real)
+            feel = .warm
         } else {
             feel = .silent
         }
@@ -181,7 +176,7 @@ final class LockGame {
             break
         case .tutorial:
             TutorialState.markDone()
-            note = "Later locks add decoys. They click and bump too, but lighter than the real number."
+            note = "Later locks add decoys. On a decoy's number the tick stays light; only the real one ticks stronger."
         }
     }
 

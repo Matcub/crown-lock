@@ -45,7 +45,7 @@ struct SettingsView: View {
                 } header: {
                     Text("Apple Watch")
                 } footer: {
-                    Text("Ticks and thunks on the watch speaker, on top of the haptics. Off in silent mode.")
+                    Text("Ticks and clicks on the watch speaker, on top of the haptics. Off in silent mode.")
                 }
 
                 if ProgressStore.iCloudBuildEnabled {

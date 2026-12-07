@@ -89,8 +89,8 @@ struct LockGameView: View {
         switch game.feel {
         case .silent:
             return game.pinIndex == 0 ? "Turn the Crown slowly until you feel taps" : "One down! Find the next one"
-        case .warm: return "Taps mean you're close. Keep going slowly"
-        case .gate: return "That strong buzz is the number. Tap the dial"
+        case .warm: return "Ticks mean you're close. Keep going slowly"
+        case .gate: return "That stronger tick is the number. Tap the dial"
         }
     }
 

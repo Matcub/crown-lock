@@ -1,13 +1,13 @@
 import AVFoundation
 
-/// Plays the optional sound effects. They follow the same rule as the
-/// haptics: near the real number they're stronger than near a decoy.
+/// Plays the optional sound effects. They follow the haptics: light ticks
+/// in a click zone, a stronger tick only exactly on the real number.
 @MainActor
 final class SoundPlayer {
     static let shared = SoundPlayer()
 
     enum Sound: String, CaseIterable {
-        case tickReal, tickDecoy, gateReal, gateDecoy, pinSet, strike, open, fail
+        case tickLight, tickStrong, pinSet, strike, open, fail
     }
 
     private var players: [Sound: AVAudioPlayer] = [:]

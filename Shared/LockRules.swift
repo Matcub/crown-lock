@@ -29,7 +29,8 @@ struct LockRules: Hashable, Sendable {
     let pinCount: Int
     /// Numbers on the dial (0..<dialSize).
     let dialSize: Int
-    /// False gates per pin. They click and bump like the real one, only lighter.
+    /// False gates per pin. Their click zone feels like the real one's; only
+    /// the real number gives the stronger tick.
     let decoysPerPin: Int
     /// How far (in numbers) from a gate you start feeling clicks.
     let warmZone: Int

@@ -53,12 +53,10 @@ let folder = URL(fileURLWithPath: "Watch/Sounds", isDirectory: true)
 try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
 
 let sounds: [String: [Double]] = [
-    // Near the real number: a firm, bright tick. Near a decoy: a softer one.
-    "tickReal": mix(tone(2_400, seconds: 0.03, decay: 160, volume: 0.7), noise(seconds: 0.01, decay: 600, volume: 0.3)),
-    "tickDecoy": tone(2_000, seconds: 0.02, decay: 220, volume: 0.3),
-    // On the number: a deep thunk. On a decoy: a lighter one.
-    "gateReal": mix(tone(180, to: 120, seconds: 0.18, decay: 22, volume: 0.9), noise(seconds: 0.02, decay: 300, volume: 0.4)),
-    "gateDecoy": tone(240, to: 200, seconds: 0.1, decay: 40, volume: 0.45),
+    // The tick in a click zone and on a decoy's number.
+    "tickLight": tone(2_000, seconds: 0.02, decay: 220, volume: 0.3),
+    // Exactly on the real number: the same tick, firmer.
+    "tickStrong": mix(tone(2_400, seconds: 0.03, decay: 160, volume: 0.7), noise(seconds: 0.01, decay: 600, volume: 0.3)),
     // A pin dropping into place.
     "pinSet": mix(noise(seconds: 0.05, decay: 120, volume: 0.6), tone(420, seconds: 0.08, decay: 50, volume: 0.5)),
     // A wrong guess: a short low buzz.
