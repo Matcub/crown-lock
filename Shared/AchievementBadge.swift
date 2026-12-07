@@ -24,7 +24,9 @@ struct AchievementBadge: View {
             .foregroundStyle(tint)
             .frame(width: size, height: size)
             .background(tint.opacity(0.18), in: .circle)
-            .overlay(Circle().strokeBorder(tint.opacity(0.6), lineWidth: size > 30 ? 2 : 1))
+            .overlay {
+                Circle().strokeBorder(tint.opacity(0.6), lineWidth: size > 30 ? 2 : 1)
+            }
             .accessibilityHidden(true)
     }
 }

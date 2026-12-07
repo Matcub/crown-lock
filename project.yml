@@ -11,6 +11,27 @@ settings:
     DEVELOPMENT_TEAM: S4L2837866
     MARKETING_VERSION: "1.0"
     CURRENT_PROJECT_VERSION: "1"
+# Files the widget extensions need from Shared (not the store or sync code).
+widgetSources: &widgetSources
+  - Widgets/CrownLockWidgets.swift
+  - Widgets/StatusWidgetView.swift
+  - Shared/Achievement.swift
+  - Shared/Achievement+Milestones.swift
+  - Shared/AchievementBadge.swift
+  - Shared/CrackRecord.swift
+  - Shared/DailyRecord.swift
+  - Shared/DayKey.swift
+  - Shared/GameProgress.swift
+  - Shared/GameProgress+Achievements.swift
+  - Shared/GameProgress+Streaks.swift
+  - Shared/LockRules.swift
+  - Shared/LockTier.swift
+  - Shared/LockTier+Catalog.swift
+  - Shared/TierStyle.swift
+  - Shared/WidgetStore.swift
+  - Shared/WidgetSummary.swift
+appGroups: &appGroups
+  com.apple.security.application-groups: [group.com.mateypetkov.crownlock]
 targets:
   CrownLock:
     type: application
@@ -18,15 +39,16 @@ targets:
     sources: [iOS, Shared]
     dependencies:
       - target: CrownLockWatch
+      - target: CrownLockWidget
     # iCloud backup needs a paid Apple Developer Program team; personal
     # (free) teams can't sign the iCloud capability. To turn it on:
-    #   1. uncomment the `entitlements` block below
+    #   1. add com.apple.developer.ubiquity-kvstore-identifier:
+    #      $(TeamIdentifierPrefix)$(CFBundleIdentifier) to the properties below
     #   2. add ICLOUD to SWIFT_ACTIVE_COMPILATION_CONDITIONS in settings
     #   3. run `xcodegen generate`
-    # entitlements:
-    #   path: iOS/CrownLock.entitlements
-    #   properties:
-    #     com.apple.developer.ubiquity-kvstore-identifier: $(TeamIdentifierPrefix)$(CFBundleIdentifier)
+    entitlements:
+      path: iOS/CrownLock.entitlements
+      properties: *appGroups
     info:
       path: iOS/Info.plist
       properties:
@@ -45,6 +67,11 @@ targets:
     type: application
     platform: watchOS
     sources: [Watch, Shared]
+    dependencies:
+      - target: CrownLockWatchWidget
+    entitlements:
+      path: Watch/CrownLockWatch.entitlements
+      properties: *appGroups
     info:
       path: Watch/Info.plist
       properties:
@@ -57,6 +84,38 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.mateypetkov.crownlock.watchkitapp
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         SKIP_INSTALL: YES
+  CrownLockWidget:
+    type: app-extension
+    platform: iOS
+    sources: *widgetSources
+    info:
+      path: Widgets/Info-iOS.plist
+      properties:
+        CFBundleDisplayName: Crown Lock
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: Widgets/CrownLockWidget.entitlements
+      properties: *appGroups
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mateypetkov.crownlock.widget
+  CrownLockWatchWidget:
+    type: app-extension
+    platform: watchOS
+    sources: *widgetSources
+    info:
+      path: Widgets/Info-watchOS.plist
+      properties:
+        CFBundleDisplayName: Crown Lock
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: Widgets/CrownLockWatchWidget.entitlements
+      properties: *appGroups
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mateypetkov.crownlock.watchkitapp.widget
   CrownLockTests:
     type: bundle.unit-test
     platform: iOS

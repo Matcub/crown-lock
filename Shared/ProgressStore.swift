@@ -40,6 +40,7 @@ final class ProgressStore: NSObject {
         progress = Self.loadProgress()
         settings = Self.load(AppSettings.self, key: Self.settingsKey) ?? AppSettings()
         super.init()
+        WidgetStore.save(progress)
 
         if WCSession.isSupported() {
             WCSession.default.delegate = self
@@ -136,6 +137,7 @@ final class ProgressStore: NSObject {
 
     private func saveProgress() {
         Self.save(progress, key: Self.progressKey)
+        WidgetStore.save(progress)
         #if os(iOS)
         pushToCloud()
         #endif

@@ -8,17 +8,29 @@
 
 /* Begin PBXBuildFile section */
 		04B897C5536BE64841A59F4C /* ProgressStore+WatchSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88AC7326890BDCC0055353DA /* ProgressStore+WatchSync.swift */; };
+		072C59658DB42112C5426598 /* AchievementBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6967492A27B4FB920EB4540E /* AchievementBadge.swift */; };
 		072EEB457743955D6A05186D /* UnlockedBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D0847C5FF6947CBC8CDA7F6 /* UnlockedBanner.swift */; };
+		0790F6747DE1E0A6FDE6F603 /* GameProgress+Achievements.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5C22CBC2F4E1F1A7D462887 /* GameProgress+Achievements.swift */; };
 		0A81BFEFAF669E60E24288E3 /* ProgressStore+Cloud.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A38581B701B27D7AAFCAF02 /* ProgressStore+Cloud.swift */; };
+		108C7868EBE4BAA6857709E2 /* WidgetSummaryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CC767614FAD13A1B937F440 /* WidgetSummaryTests.swift */; };
+		13A46644AF34D1FCCF161629 /* Achievement+Milestones.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C92D3E76EA3895AA4992D07 /* Achievement+Milestones.swift */; };
 		15D7C675EBAE6D76B37A2ABD /* CelebrationBatch.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7BF57C1D0B4A656514FFBD0 /* CelebrationBatch.swift */; };
 		19AC0A1C596382BA4341CAE4 /* ProgressStore+Cloud.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A38581B701B27D7AAFCAF02 /* ProgressStore+Cloud.swift */; };
 		19E0181933BBEC22084BF6CF /* GameProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 357C6675B67FF9369CBA5229 /* GameProgress.swift */; };
+		1AF7CEDDFD4A54F08CB0CC3C /* LockTier.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDFFDE69E5B1811D0C8422CB /* LockTier.swift */; };
+		1BD7726051B267B906242A37 /* WidgetStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 782F2D55EB50A177EECFD66D /* WidgetStore.swift */; };
+		1BE6773F2CE1D64D60962F31 /* LockTier+Catalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 270EEDF1268105681AEBE1B2 /* LockTier+Catalog.swift */; };
 		1ED11ACF4B2FE7E879B939C5 /* tickDecoy.wav in Resources */ = {isa = PBXBuildFile; fileRef = BBF21F40AEDA9CA268B14855 /* tickDecoy.wav */; };
 		1F2D66A46B0C717485BCCA87 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = E835092F69C7810E8251DEAD /* AppSettings.swift */; };
+		1F58538A96ABD8512AEB0581 /* CrackRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50D9066FB88D99CA17432A25 /* CrackRecord.swift */; };
 		20325E6D4C22DEEEB553D713 /* LockTier.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDFFDE69E5B1811D0C8422CB /* LockTier.swift */; };
+		21CB95C7E2957029951B0FD5 /* TierStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F1E6B5D833599C2FD3C26A9 /* TierStyle.swift */; };
+		226A79F922753865B71772CE /* WidgetStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 782F2D55EB50A177EECFD66D /* WidgetStore.swift */; };
 		24AE1FD7F27769449361602F /* ReminderPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 001B9B410F4207D92F6F550E /* ReminderPlan.swift */; };
 		264A9D6A3453B2F4DE87540B /* SoundPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE8B5C376C804C59DCE48807 /* SoundPlayer.swift */; };
 		26FB8BE23405EF3B34DD99E9 /* DailyShare.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5153B7A5398FFE0FEFE158B9 /* DailyShare.swift */; };
+		2795603779C3DA3C6DE87C97 /* DayKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5CD6F6EB8A97CE8186D30AF /* DayKey.swift */; };
+		2A9310867F2A29E96E8E816E /* CrownLockWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 06C8AD06329D31DD3C8E82BE /* CrownLockWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		2C0D777110F46FC953642E11 /* LockSpecTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30F37E5D4FB0DB69791560F6 /* LockSpecTests.swift */; };
 		3003D02A1D0F250EE8459B6A /* DailyRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = A18EB5CD7B922D95D9AC923D /* DailyRecord.swift */; };
 		31FD41E7D6A989EA3418DCDE /* LockGame.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD6FC3E0AFCA90E0184727BE /* LockGame.swift */; };
@@ -26,12 +38,18 @@
 		35A359CA96EF29FFB5FF1766 /* AchievementTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD84B759D62CB97D6CD4A8F5 /* AchievementTests.swift */; };
 		3708F8D629CD7B3F993B8C2A /* open.wav in Resources */ = {isa = PBXBuildFile; fileRef = 30E185840D0D1797C6AECBF8 /* open.wav */; };
 		3A434B238C248659665DFE5F /* CrownLockWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0EE9C5566DFBDC306D287EE /* CrownLockWatchApp.swift */; };
+		3DB5DC451AEA0084F6286F24 /* GameProgress+Streaks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6967E389ED82FCBB6A2E48B5 /* GameProgress+Streaks.swift */; };
+		3EEC9F4AACE2D3961F589BC3 /* CrownLockWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 104C9B8C260C4F8F6E7AC199 /* CrownLockWidgets.swift */; };
 		3F22DAC6A19BEAF854A06EE2 /* ProgressStore+WatchSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88AC7326890BDCC0055353DA /* ProgressStore+WatchSync.swift */; };
 		42DA129755976FC65523C362 /* GameProgress+Streaks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6967E389ED82FCBB6A2E48B5 /* GameProgress+Streaks.swift */; };
 		4322AA40188CBD0ACEFDDF48 /* VaultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 981C7D3219C0A6607617E623 /* VaultView.swift */; };
+		45512CB03FDBF1AFF5D3CEB9 /* WidgetSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A9F7795228199A336EEE448 /* WidgetSummary.swift */; };
 		481A20070F781022B541D569 /* CrackRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50D9066FB88D99CA17432A25 /* CrackRecord.swift */; };
+		4AC1CBBBFC4B0254EE41194F /* WidgetSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A9F7795228199A336EEE448 /* WidgetSummary.swift */; };
 		4BA313383DB53FC8270FB705 /* DailyCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9100AD91AAFECFA702080C9 /* DailyCard.swift */; };
 		4BEEEC93C3959D2E1FF55584 /* ReminderPlanTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D151D514F12C7C030272716 /* ReminderPlanTests.swift */; };
+		4F94FDA48F9503BC639B32CC /* Achievement.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52BD0FFFF60448D8B6395816 /* Achievement.swift */; };
+		53051BDFE57F789B699077B3 /* WidgetStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 782F2D55EB50A177EECFD66D /* WidgetStore.swift */; };
 		5307016C2BEE53AB425668C1 /* DailySection.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0362C3063300D4DDA4D6F3D /* DailySection.swift */; };
 		5692F19FBA0BBC9A78FF30BF /* SplitMix64.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2728FE5F99F875FCDA1061BF /* SplitMix64.swift */; };
 		56BFCA26A99DD76C0B0A7411 /* gateDecoy.wav in Resources */ = {isa = PBXBuildFile; fileRef = C863789CC650DE4743D142AC /* gateDecoy.wav */; };
@@ -41,8 +59,10 @@
 		5934A6ECC3AE3DFFE44CFC21 /* TutorialState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85B89FB10C48907BBE2CBC1A /* TutorialState.swift */; };
 		5AA64DBDDB638ACC8D63F1D7 /* ProgressCharts.swift in Sources */ = {isa = PBXBuildFile; fileRef = C913983D37E77CF73128EA81 /* ProgressCharts.swift */; };
 		5C50F3993299162AFA330F80 /* GameProgress+Streaks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6967E389ED82FCBB6A2E48B5 /* GameProgress+Streaks.swift */; };
+		5D35850E7399841AAAB53D96 /* GameProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 357C6675B67FF9369CBA5229 /* GameProgress.swift */; };
 		5DB451A8B4B7CFB7AA3C641D /* SplitMix64.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2728FE5F99F875FCDA1061BF /* SplitMix64.swift */; };
 		5E0F00C0F8C7631546CD7395 /* LockRulesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB59DB48CFE86ECF09BA6594 /* LockRulesTests.swift */; };
+		5F3ACE1BAF5A86AB87999043 /* Achievement.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52BD0FFFF60448D8B6395816 /* Achievement.swift */; };
 		609B1FC2A4E7F1771E246FCA /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEDC51C169DE0BAA9102F438 /* SettingsView.swift */; };
 		629E351644B85E1088CC1BB8 /* strike.wav in Resources */ = {isa = PBXBuildFile; fileRef = 60572C8B3657E99800FA54AF /* strike.wav */; };
 		62FA99F8E97FE990C41B158C /* DailyShareTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9EDC07C13230435BE1D0A1EC /* DailyShareTests.swift */; };
@@ -50,15 +70,22 @@
 		64DFA5D33B4E71EC0EF5EDF8 /* LockTier.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDFFDE69E5B1811D0C8422CB /* LockTier.swift */; };
 		65FDF38C720EDC597AA4A28F /* tickReal.wav in Resources */ = {isa = PBXBuildFile; fileRef = 3731011DD3A88C0C1075B5CB /* tickReal.wav */; };
 		69B9A7D31261F50AE9F0CA8A /* ProgressStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8AA88D77236406593E57F32 /* ProgressStore.swift */; };
+		6B09427F3EDD6E02D8A6170E /* LockRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC8B4C9C404C92A45549A2F5 /* LockRules.swift */; };
 		6CB233276F149469D55F1D27 /* Achievement+Milestones.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C92D3E76EA3895AA4992D07 /* Achievement+Milestones.swift */; };
+		71FC695E987785FAA2052F7A /* GameProgress+Streaks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6967E389ED82FCBB6A2E48B5 /* GameProgress+Streaks.swift */; };
 		727DDDA7A78BDC56FBEB7DDA /* GameProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 357C6675B67FF9369CBA5229 /* GameProgress.swift */; };
 		73AC414AFF1509308C9B65C3 /* TierStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F1E6B5D833599C2FD3C26A9 /* TierStyle.swift */; };
+		740D6621C5320B8187A24704 /* GameProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 357C6675B67FF9369CBA5229 /* GameProgress.swift */; };
+		742D89DD7075E2E7775CA604 /* CrackRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50D9066FB88D99CA17432A25 /* CrackRecord.swift */; };
 		74E22651A60D1EDE0FF0D72F /* GameProgressTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A05396313FCFB3F398900F4 /* GameProgressTests.swift */; };
 		755781B330301F2FE2F7AACA /* Achievement.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52BD0FFFF60448D8B6395816 /* Achievement.swift */; };
+		75D3130B17D19592B80DEA6F /* LockRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC8B4C9C404C92A45549A2F5 /* LockRules.swift */; };
 		75DB14CA6ABD2D00B11AB2EE /* DayKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5CD6F6EB8A97CE8186D30AF /* DayKey.swift */; };
 		797BA1D4B4A7077786E67296 /* DialView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A0264D86684A459DE8C8CD2 /* DialView.swift */; };
 		7ED155CAA1DEAFC9A6952AB5 /* GlassCompat.swift in Sources */ = {isa = PBXBuildFile; fileRef = F837A7F3217E3E7AA4A4EA34 /* GlassCompat.swift */; };
 		80B8A5B878BB204D6AF1FC0D /* DailyRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = A18EB5CD7B922D95D9AC923D /* DailyRecord.swift */; };
+		832FE8BEDFE60CE3A7F25D47 /* CrownLockWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 104C9B8C260C4F8F6E7AC199 /* CrownLockWidgets.swift */; };
+		88E199882760BAABC41EDA56 /* TierStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F1E6B5D833599C2FD3C26A9 /* TierStyle.swift */; };
 		89B55DE50AEF2E91C7EE2A45 /* GameProgress+Achievements.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5C22CBC2F4E1F1A7D462887 /* GameProgress+Achievements.swift */; };
 		89E1B3FC33E6D8C2B9742749 /* AchievementBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6967492A27B4FB920EB4540E /* AchievementBadge.swift */; };
 		9062D6B0C9010215E761F5AC /* CelebrationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7307B8D20E6A5C95C5511C5B /* CelebrationView.swift */; };
@@ -67,27 +94,41 @@
 		925250C52A0D8CC3881A537F /* AchievementBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6967492A27B4FB920EB4540E /* AchievementBadge.swift */; };
 		9906A6B9C542BE495CB90CFA /* ReminderPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 001B9B410F4207D92F6F550E /* ReminderPlan.swift */; };
 		9C69C3EC26F7D4EA167D73C5 /* pinSet.wav in Resources */ = {isa = PBXBuildFile; fileRef = 78D99F7040A9925B018D4162 /* pinSet.wav */; };
+		9EC090D7880E69FEFE5B0BAB /* WidgetSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A9F7795228199A336EEE448 /* WidgetSummary.swift */; };
 		A1CA13FB874426851B2A5E26 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FDBDF82DF91EFC56462DD684 /* Assets.xcassets */; };
+		A540CEB7348DA19E278F2E54 /* GameProgress+Achievements.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5C22CBC2F4E1F1A7D462887 /* GameProgress+Achievements.swift */; };
+		A6C15ABE3BE505D4248D57B8 /* WidgetSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A9F7795228199A336EEE448 /* WidgetSummary.swift */; };
 		A85E4ADCFF55721F5EFB8707 /* Achievement.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52BD0FFFF60448D8B6395816 /* Achievement.swift */; };
+		AF06313DED17DC293E4BE8CC /* CrownLockWatchWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 582EB761459D7F3DE68962D5 /* CrownLockWatchWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		B0B5CF68A37D8EE412F4205E /* StatusWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D973892016DAB23B67719428 /* StatusWidgetView.swift */; };
+		B0E3E2D56329702D368D2899 /* StatusWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D973892016DAB23B67719428 /* StatusWidgetView.swift */; };
 		B43AF8383F85E913A4A3B33C /* NextLockCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EE4785BDBE5D69DD21278E4 /* NextLockCard.swift */; };
+		B4EBB81319FB25843ECCE457 /* DailyRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = A18EB5CD7B922D95D9AC923D /* DailyRecord.swift */; };
 		B5A11F1BC8B7F6AC75448396 /* StatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C622EC36F2B5843C1DCC984 /* StatsView.swift */; };
+		B6AA3256540686BF198BFA35 /* DailyRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = A18EB5CD7B922D95D9AC923D /* DailyRecord.swift */; };
+		BA2673814C48FA532407CE01 /* LockTier.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDFFDE69E5B1811D0C8422CB /* LockTier.swift */; };
 		BA73EDA9BE24569A3A78F498 /* CrownLockApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37D04245EE1EE220634962B8 /* CrownLockApp.swift */; };
 		BCA016A3D2B8C2F3E94A2498 /* ReplayListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEE68DB79B822348C2564C91 /* ReplayListView.swift */; };
 		BCE3D0632F440E727A23D085 /* AchievementsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EA196BC5264FCAF3970D5C5 /* AchievementsView.swift */; };
+		BEE7E0C8FBB19CFC540D4435 /* AchievementBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6967492A27B4FB920EB4540E /* AchievementBadge.swift */; };
 		C3A52DA95A36B0B0F21BA1D9 /* Achievement+Milestones.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C92D3E76EA3895AA4992D07 /* Achievement+Milestones.swift */; };
 		C3E51CB6EE6AB6F0DA9863C7 /* fail.wav in Resources */ = {isa = PBXBuildFile; fileRef = 45C40332350FE8250984DC11 /* fail.wav */; };
 		C5FA76CFFD829C1AB9E27769 /* LockTier+Catalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 270EEDF1268105681AEBE1B2 /* LockTier+Catalog.swift */; };
+		C6270D75B22F2C5D46F233F8 /* Achievement+Milestones.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C92D3E76EA3895AA4992D07 /* Achievement+Milestones.swift */; };
 		CAF58524849C880A1051B972 /* DayKeyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E09E205E5EFB7559DCB73AD6 /* DayKeyTests.swift */; };
 		CC9DED45E85F4DDC19FB24B8 /* CrownLockWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = F356F5067924E2E6E3E0FD8E /* CrownLockWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		CEA99CA35B1EE67EF852819F /* CrackRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50D9066FB88D99CA17432A25 /* CrackRecord.swift */; };
 		D15DF2D613E73DDA8A41DFFF /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = E835092F69C7810E8251DEAD /* AppSettings.swift */; };
 		D41D3014C58D2FB548E67B38 /* LockRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC8B4C9C404C92A45549A2F5 /* LockRules.swift */; };
+		D6719B0CAC956904C84FE41B /* LockTier+Catalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 270EEDF1268105681AEBE1B2 /* LockTier+Catalog.swift */; };
 		D70DD96C9DA12D4BDE798743 /* DayKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5CD6F6EB8A97CE8186D30AF /* DayKey.swift */; };
 		D9BFE5E3238F18BDEBB6233B /* DailyShare.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5153B7A5398FFE0FEFE158B9 /* DailyShare.swift */; };
 		DEE5608D1AF0A85437150AE4 /* ReminderScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBEFFBBEEBFC42989B482FDF /* ReminderScheduler.swift */; };
+		E108709145D7FA8D4B33EF5D /* WidgetStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 782F2D55EB50A177EECFD66D /* WidgetStore.swift */; };
 		E37BFE63EF339DABC3EF8B8B /* GameProgress+Achievements.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5C22CBC2F4E1F1A7D462887 /* GameProgress+Achievements.swift */; };
 		E405892888FB09B3B7C1FB49 /* LockResultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5864B3E1E1AB9A2EFAE39D4 /* LockResultView.swift */; };
 		E89BEE58E3536AE79771A5F4 /* LockSpec.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1B2B75B4641AA51EAD47201 /* LockSpec.swift */; };
+		E8AFDEBFFC4B113175A662F0 /* DayKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5CD6F6EB8A97CE8186D30AF /* DayKey.swift */; };
 		EA7A48A69E4DB0E19A9CEA20 /* GlassCompat.swift in Sources */ = {isa = PBXBuildFile; fileRef = F837A7F3217E3E7AA4A4EA34 /* GlassCompat.swift */; };
 		EBF50A0A99AB6D722862F98A /* LockRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC8B4C9C404C92A45549A2F5 /* LockRules.swift */; };
 		EDA508BBB9F9AE0A1EDCC64B /* gateReal.wav in Resources */ = {isa = PBXBuildFile; fileRef = 9ACFD42C5106FC26627F54BD /* gateReal.wav */; };
@@ -99,6 +140,20 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		12A01E2E252691169F6B01D6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 11A8CEC24111E072E33A379E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 67EDBBCF2E9389107B5DE196;
+			remoteInfo = CrownLockWatchWidget;
+		};
+		24344FD60A0D7555AAE52D0C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 11A8CEC24111E072E33A379E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = BD6EE13372A88FE76FC3D08F;
+			remoteInfo = CrownLockWidget;
+		};
 		5B7A3B4B775739EBE9DCB9F2 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 11A8CEC24111E072E33A379E /* Project object */;
@@ -116,6 +171,17 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
+		97E7A933030BC7A8E71ACD14 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				2A9310867F2A29E96E8E816E /* CrownLockWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		9BB047942D4DBFD54B00A0A7 /* Embed Watch Content */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
@@ -127,13 +193,26 @@
 			name = "Embed Watch Content";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		B377F73F11CCD680DE4249F3 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				AF06313DED17DC293E4BE8CC /* CrownLockWatchWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		001B9B410F4207D92F6F550E /* ReminderPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderPlan.swift; sourceTree = "<group>"; };
 		01974E35BDBEA7B0B4C7849F /* LockGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LockGameView.swift; sourceTree = "<group>"; };
+		06C8AD06329D31DD3C8E82BE /* CrownLockWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = CrownLockWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		0B28922CD1B5E0A0FF42FC7C /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		0C92D3E76EA3895AA4992D07 /* Achievement+Milestones.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Achievement+Milestones.swift"; sourceTree = "<group>"; };
+		104C9B8C260C4F8F6E7AC199 /* CrownLockWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CrownLockWidgets.swift; sourceTree = "<group>"; };
 		1720D952C9F18E315D2429FA /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		1971C1E0CF644BF9DB1E08FF /* LockCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LockCard.swift; sourceTree = "<group>"; };
 		1A05396313FCFB3F398900F4 /* GameProgressTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameProgressTests.swift; sourceTree = "<group>"; };
@@ -150,17 +229,21 @@
 		3A0264D86684A459DE8C8CD2 /* DialView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DialView.swift; sourceTree = "<group>"; };
 		3EE4785BDBE5D69DD21278E4 /* NextLockCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NextLockCard.swift; sourceTree = "<group>"; };
 		45C40332350FE8250984DC11 /* fail.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = fail.wav; sourceTree = "<group>"; };
+		4A9F7795228199A336EEE448 /* WidgetSummary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetSummary.swift; sourceTree = "<group>"; };
 		4D0847C5FF6947CBC8CDA7F6 /* UnlockedBanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnlockedBanner.swift; sourceTree = "<group>"; };
 		4E66CBFD2300BD891C7D89E4 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		50D9066FB88D99CA17432A25 /* CrackRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CrackRecord.swift; sourceTree = "<group>"; };
 		5153B7A5398FFE0FEFE158B9 /* DailyShare.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyShare.swift; sourceTree = "<group>"; };
 		52BD0FFFF60448D8B6395816 /* Achievement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Achievement.swift; sourceTree = "<group>"; };
+		582EB761459D7F3DE68962D5 /* CrownLockWatchWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = CrownLockWatchWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		60572C8B3657E99800FA54AF /* strike.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = strike.wav; sourceTree = "<group>"; };
 		6967492A27B4FB920EB4540E /* AchievementBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AchievementBadge.swift; sourceTree = "<group>"; };
 		6967E389ED82FCBB6A2E48B5 /* GameProgress+Streaks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "GameProgress+Streaks.swift"; sourceTree = "<group>"; };
+		6CC767614FAD13A1B937F440 /* WidgetSummaryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetSummaryTests.swift; sourceTree = "<group>"; };
 		6EA196BC5264FCAF3970D5C5 /* AchievementsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AchievementsView.swift; sourceTree = "<group>"; };
 		7128525B5D0DFA8BC014D040 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		7307B8D20E6A5C95C5511C5B /* CelebrationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CelebrationView.swift; sourceTree = "<group>"; };
+		782F2D55EB50A177EECFD66D /* WidgetStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetStore.swift; sourceTree = "<group>"; };
 		78D99F7040A9925B018D4162 /* pinSet.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = pinSet.wav; sourceTree = "<group>"; };
 		85B89FB10C48907BBE2CBC1A /* TutorialState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TutorialState.swift; sourceTree = "<group>"; };
 		88AC7326890BDCC0055353DA /* ProgressStore+WatchSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ProgressStore+WatchSync.swift"; sourceTree = "<group>"; };
@@ -168,6 +251,7 @@
 		8F1E6B5D833599C2FD3C26A9 /* TierStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TierStyle.swift; sourceTree = "<group>"; };
 		981C7D3219C0A6607617E623 /* VaultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VaultView.swift; sourceTree = "<group>"; };
 		9ACFD42C5106FC26627F54BD /* gateReal.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = gateReal.wav; sourceTree = "<group>"; };
+		9C3768087321F4D9C0C5A67A /* CrownLock.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = CrownLock.entitlements; sourceTree = "<group>"; };
 		9D151D514F12C7C030272716 /* ReminderPlanTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderPlanTests.swift; sourceTree = "<group>"; };
 		9EDC07C13230435BE1D0A1EC /* DailyShareTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyShareTests.swift; sourceTree = "<group>"; };
 		A18EB5CD7B922D95D9AC923D /* DailyRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyRecord.swift; sourceTree = "<group>"; };
@@ -175,6 +259,7 @@
 		BBF21F40AEDA9CA268B14855 /* tickDecoy.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = tickDecoy.wav; sourceTree = "<group>"; };
 		BEE68DB79B822348C2564C91 /* ReplayListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReplayListView.swift; sourceTree = "<group>"; };
 		C0362C3063300D4DDA4D6F3D /* DailySection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailySection.swift; sourceTree = "<group>"; };
+		C176B559BC18957A009EB6BA /* CrownLockWatch.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = CrownLockWatch.entitlements; sourceTree = "<group>"; };
 		C5C22CBC2F4E1F1A7D462887 /* GameProgress+Achievements.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "GameProgress+Achievements.swift"; sourceTree = "<group>"; };
 		C863789CC650DE4743D142AC /* gateDecoy.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = gateDecoy.wav; sourceTree = "<group>"; };
 		C913983D37E77CF73128EA81 /* ProgressCharts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressCharts.swift; sourceTree = "<group>"; };
@@ -184,6 +269,7 @@
 		D1B2B75B4641AA51EAD47201 /* LockSpec.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LockSpec.swift; sourceTree = "<group>"; };
 		D5864B3E1E1AB9A2EFAE39D4 /* LockResultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LockResultView.swift; sourceTree = "<group>"; };
 		D5CD6F6EB8A97CE8186D30AF /* DayKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayKey.swift; sourceTree = "<group>"; };
+		D973892016DAB23B67719428 /* StatusWidgetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusWidgetView.swift; sourceTree = "<group>"; };
 		DD6FC3E0AFCA90E0184727BE /* LockGame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LockGame.swift; sourceTree = "<group>"; };
 		DD84B759D62CB97D6CD4A8F5 /* AchievementTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AchievementTests.swift; sourceTree = "<group>"; };
 		DE8B5C376C804C59DCE48807 /* SoundPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundPlayer.swift; sourceTree = "<group>"; };
@@ -209,6 +295,7 @@
 				CC3F7619BCA661E17DEE4533 /* Shared */,
 				F227472F0B92AAE31C634B33 /* Tests */,
 				9C927720B6C192AEF20C94FA /* Watch */,
+				721BA67BBA4049860A37934D /* Widgets */,
 				6831A52369817699130707E2 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -219,8 +306,19 @@
 				39527C0BD96A553431B50B45 /* CrownLock.app */,
 				8EDEA06C9BBA6E6213934E03 /* CrownLockTests.xctest */,
 				F356F5067924E2E6E3E0FD8E /* CrownLockWatch.app */,
+				582EB761459D7F3DE68962D5 /* CrownLockWatchWidget.appex */,
+				06C8AD06329D31DD3C8E82BE /* CrownLockWidget.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		721BA67BBA4049860A37934D /* Widgets */ = {
+			isa = PBXGroup;
+			children = (
+				104C9B8C260C4F8F6E7AC199 /* CrownLockWidgets.swift */,
+				D973892016DAB23B67719428 /* StatusWidgetView.swift */,
+			);
+			path = Widgets;
 			sourceTree = "<group>";
 		};
 		98755D5D2418D2195DE3F12A /* iOS */ = {
@@ -229,6 +327,7 @@
 				6EA196BC5264FCAF3970D5C5 /* AchievementsView.swift */,
 				1720D952C9F18E315D2429FA /* Assets.xcassets */,
 				7307B8D20E6A5C95C5511C5B /* CelebrationView.swift */,
+				9C3768087321F4D9C0C5A67A /* CrownLock.entitlements */,
 				37D04245EE1EE220634962B8 /* CrownLockApp.swift */,
 				E9100AD91AAFECFA702080C9 /* DailyCard.swift */,
 				7128525B5D0DFA8BC014D040 /* Info.plist */,
@@ -247,6 +346,7 @@
 			children = (
 				EEEA88A7E18A66C078EBA214 /* AchievementsListView.swift */,
 				FDBDF82DF91EFC56462DD684 /* Assets.xcassets */,
+				C176B559BC18957A009EB6BA /* CrownLockWatch.entitlements */,
 				E0EE9C5566DFBDC306D287EE /* CrownLockWatchApp.swift */,
 				C0362C3063300D4DDA4D6F3D /* DailySection.swift */,
 				3A0264D86684A459DE8C8CD2 /* DialView.swift */,
@@ -306,6 +406,8 @@
 				EBEFFBBEEBFC42989B482FDF /* ReminderScheduler.swift */,
 				2728FE5F99F875FCDA1061BF /* SplitMix64.swift */,
 				8F1E6B5D833599C2FD3C26A9 /* TierStyle.swift */,
+				782F2D55EB50A177EECFD66D /* WidgetStore.swift */,
+				4A9F7795228199A336EEE448 /* WidgetSummary.swift */,
 			);
 			path = Shared;
 			sourceTree = "<group>";
@@ -321,6 +423,7 @@
 				30F37E5D4FB0DB69791560F6 /* LockSpecTests.swift */,
 				EAA63894F8905330A07D04D7 /* LockTierTests.swift */,
 				9D151D514F12C7C030272716 /* ReminderPlanTests.swift */,
+				6CC767614FAD13A1B937F440 /* WidgetSummaryTests.swift */,
 			);
 			path = Tests;
 			sourceTree = "<group>";
@@ -334,12 +437,14 @@
 			buildPhases = (
 				F0BC8C297964785A00EA6175 /* Sources */,
 				9310E573299A9B86F623585A /* Resources */,
+				97E7A933030BC7A8E71ACD14 /* Embed Foundation Extensions */,
 				9BB047942D4DBFD54B00A0A7 /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 				4D3586904A789AA0D5A7A9C8 /* PBXTargetDependency */,
+				BBB55D604DFDDAE9C615360B /* PBXTargetDependency */,
 			);
 			name = CrownLock;
 			packageProductDependencies = (
@@ -366,16 +471,35 @@
 			productReference = 8EDEA06C9BBA6E6213934E03 /* CrownLockTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		67EDBBCF2E9389107B5DE196 /* CrownLockWatchWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1A944789E56C75E4263EB862 /* Build configuration list for PBXNativeTarget "CrownLockWatchWidget" */;
+			buildPhases = (
+				D380C1202A21B8A26EEFA82C /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CrownLockWatchWidget;
+			packageProductDependencies = (
+			);
+			productName = CrownLockWatchWidget;
+			productReference = 582EB761459D7F3DE68962D5 /* CrownLockWatchWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		6D8EB520AB2A9EBA3EDECADF /* CrownLockWatch */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 0FC406B79D82835A0D538412 /* Build configuration list for PBXNativeTarget "CrownLockWatch" */;
 			buildPhases = (
 				C8FB9A69E5CBACE21E5BB495 /* Sources */,
 				BD42FBDD11E50E1BCA4CE28F /* Resources */,
+				B377F73F11CCD680DE4249F3 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				A8D34279FF7325CCCE5BD071 /* PBXTargetDependency */,
 			);
 			name = CrownLockWatch;
 			packageProductDependencies = (
@@ -383,6 +507,23 @@
 			productName = CrownLockWatch;
 			productReference = F356F5067924E2E6E3E0FD8E /* CrownLockWatch.app */;
 			productType = "com.apple.product-type.application";
+		};
+		BD6EE13372A88FE76FC3D08F /* CrownLockWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5FDEFED2EB0E6EB7BA01EB0B /* Build configuration list for PBXNativeTarget "CrownLockWidget" */;
+			buildPhases = (
+				285C6236BD52436E2ACF4D7D /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CrownLockWidget;
+			packageProductDependencies = (
+			);
+			productName = CrownLockWidget;
+			productReference = 06C8AD06329D31DD3C8E82BE /* CrownLockWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -401,7 +542,15 @@
 						DevelopmentTeam = S4L2837866;
 						ProvisioningStyle = Automatic;
 					};
+					67EDBBCF2E9389107B5DE196 = {
+						DevelopmentTeam = S4L2837866;
+						ProvisioningStyle = Automatic;
+					};
 					6D8EB520AB2A9EBA3EDECADF = {
+						DevelopmentTeam = S4L2837866;
+						ProvisioningStyle = Automatic;
+					};
+					BD6EE13372A88FE76FC3D08F = {
 						DevelopmentTeam = S4L2837866;
 						ProvisioningStyle = Automatic;
 					};
@@ -423,6 +572,8 @@
 			targets = (
 				370A28467E51A69AD2DF2522 /* CrownLock */,
 				6D8EB520AB2A9EBA3EDECADF /* CrownLockWatch */,
+				BD6EE13372A88FE76FC3D08F /* CrownLockWidget */,
+				67EDBBCF2E9389107B5DE196 /* CrownLockWatchWidget */,
 				41CE38C105DDAF34DDC158A2 /* CrownLockTests */,
 			);
 		};
@@ -468,6 +619,31 @@
 				2C0D777110F46FC953642E11 /* LockSpecTests.swift in Sources */,
 				57902758ABF84EB1CE9A3D21 /* LockTierTests.swift in Sources */,
 				4BEEEC93C3959D2E1FF55584 /* ReminderPlanTests.swift in Sources */,
+				108C7868EBE4BAA6857709E2 /* WidgetSummaryTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		285C6236BD52436E2ACF4D7D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				13A46644AF34D1FCCF161629 /* Achievement+Milestones.swift in Sources */,
+				5F3ACE1BAF5A86AB87999043 /* Achievement.swift in Sources */,
+				BEE7E0C8FBB19CFC540D4435 /* AchievementBadge.swift in Sources */,
+				742D89DD7075E2E7775CA604 /* CrackRecord.swift in Sources */,
+				832FE8BEDFE60CE3A7F25D47 /* CrownLockWidgets.swift in Sources */,
+				B4EBB81319FB25843ECCE457 /* DailyRecord.swift in Sources */,
+				E8AFDEBFFC4B113175A662F0 /* DayKey.swift in Sources */,
+				0790F6747DE1E0A6FDE6F603 /* GameProgress+Achievements.swift in Sources */,
+				3DB5DC451AEA0084F6286F24 /* GameProgress+Streaks.swift in Sources */,
+				5D35850E7399841AAAB53D96 /* GameProgress.swift in Sources */,
+				75D3130B17D19592B80DEA6F /* LockRules.swift in Sources */,
+				1BE6773F2CE1D64D60962F31 /* LockTier+Catalog.swift in Sources */,
+				BA2673814C48FA532407CE01 /* LockTier.swift in Sources */,
+				B0B5CF68A37D8EE412F4205E /* StatusWidgetView.swift in Sources */,
+				21CB95C7E2957029951B0FD5 /* TierStyle.swift in Sources */,
+				226A79F922753865B71772CE /* WidgetStore.swift in Sources */,
+				45512CB03FDBF1AFF5D3CEB9 /* WidgetSummary.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -511,6 +687,32 @@
 				FDC9E90CCC8FC9BE00484F52 /* TierStyle.swift in Sources */,
 				5934A6ECC3AE3DFFE44CFC21 /* TutorialState.swift in Sources */,
 				072EEB457743955D6A05186D /* UnlockedBanner.swift in Sources */,
+				E108709145D7FA8D4B33EF5D /* WidgetStore.swift in Sources */,
+				9EC090D7880E69FEFE5B0BAB /* WidgetSummary.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D380C1202A21B8A26EEFA82C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C6270D75B22F2C5D46F233F8 /* Achievement+Milestones.swift in Sources */,
+				4F94FDA48F9503BC639B32CC /* Achievement.swift in Sources */,
+				072C59658DB42112C5426598 /* AchievementBadge.swift in Sources */,
+				1F58538A96ABD8512AEB0581 /* CrackRecord.swift in Sources */,
+				3EEC9F4AACE2D3961F589BC3 /* CrownLockWidgets.swift in Sources */,
+				B6AA3256540686BF198BFA35 /* DailyRecord.swift in Sources */,
+				2795603779C3DA3C6DE87C97 /* DayKey.swift in Sources */,
+				A540CEB7348DA19E278F2E54 /* GameProgress+Achievements.swift in Sources */,
+				71FC695E987785FAA2052F7A /* GameProgress+Streaks.swift in Sources */,
+				740D6621C5320B8187A24704 /* GameProgress.swift in Sources */,
+				6B09427F3EDD6E02D8A6170E /* LockRules.swift in Sources */,
+				D6719B0CAC956904C84FE41B /* LockTier+Catalog.swift in Sources */,
+				1AF7CEDDFD4A54F08CB0CC3C /* LockTier.swift in Sources */,
+				B0E3E2D56329702D368D2899 /* StatusWidgetView.swift in Sources */,
+				88E199882760BAABC41EDA56 /* TierStyle.swift in Sources */,
+				1BD7726051B267B906242A37 /* WidgetStore.swift in Sources */,
+				A6C15ABE3BE505D4248D57B8 /* WidgetSummary.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -552,6 +754,8 @@
 				B5A11F1BC8B7F6AC75448396 /* StatsView.swift in Sources */,
 				73AC414AFF1509308C9B65C3 /* TierStyle.swift in Sources */,
 				4322AA40188CBD0ACEFDDF48 /* VaultView.swift in Sources */,
+				53051BDFE57F789B699077B3 /* WidgetStore.swift in Sources */,
+				4AC1CBBBFC4B0254EE41194F /* WidgetSummary.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -562,6 +766,16 @@
 			isa = PBXTargetDependency;
 			target = 6D8EB520AB2A9EBA3EDECADF /* CrownLockWatch */;
 			targetProxy = 8E0E589200F52A9DE76FBC69 /* PBXContainerItemProxy */;
+		};
+		A8D34279FF7325CCCE5BD071 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 67EDBBCF2E9389107B5DE196 /* CrownLockWatchWidget */;
+			targetProxy = 12A01E2E252691169F6B01D6 /* PBXContainerItemProxy */;
+		};
+		BBB55D604DFDDAE9C615360B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = BD6EE13372A88FE76FC3D08F /* CrownLockWidget */;
+			targetProxy = 24344FD60A0D7555AAE52D0C /* PBXContainerItemProxy */;
 		};
 		F160096971F27BF8DA8F8059 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -575,6 +789,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = iOS/CrownLock.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				INFOPLIST_FILE = iOS/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -588,10 +803,61 @@
 			};
 			name = Debug;
 		};
+		161117F75D249CF727D95946 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Widgets/CrownLockWatchWidget.entitlements;
+				INFOPLIST_FILE = "Widgets/Info-watchOS.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.mateypetkov.crownlock.watchkitapp.widget;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Debug;
+		};
+		20A7CE47E2B682CAC0DA429F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Widgets/CrownLockWidget.entitlements;
+				INFOPLIST_FILE = "Widgets/Info-iOS.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.mateypetkov.crownlock.widget;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		29F33BDD161E14B1B648F82E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Widgets/CrownLockWatchWidget.entitlements;
+				INFOPLIST_FILE = "Widgets/Info-watchOS.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.mateypetkov.crownlock.watchkitapp.widget;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Release;
+		};
 		33F471A867BCE9CC2AF91F48 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = iOS/CrownLock.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				INFOPLIST_FILE = iOS/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -626,11 +892,28 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Watch/CrownLockWatch.entitlements;
 				INFOPLIST_FILE = Watch/Info.plist;
 				PRODUCT_BUNDLE_IDENTIFIER = com.mateypetkov.crownlock.watchkitapp;
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Debug;
+		};
+		835F1436B0DEF82BFF5E2D6D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Widgets/CrownLockWidget.entitlements;
+				INFOPLIST_FILE = "Widgets/Info-iOS.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.mateypetkov.crownlock.widget;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
@@ -655,6 +938,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Watch/CrownLockWatch.entitlements;
 				INFOPLIST_FILE = Watch/Info.plist;
 				PRODUCT_BUNDLE_IDENTIFIER = com.mateypetkov.crownlock.watchkitapp;
 				SDKROOT = watchos;
@@ -811,11 +1095,29 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
+		1A944789E56C75E4263EB862 /* Build configuration list for PBXNativeTarget "CrownLockWatchWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				161117F75D249CF727D95946 /* Debug */,
+				29F33BDD161E14B1B648F82E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		4F1E652A00584D69EA06A110 /* Build configuration list for PBXNativeTarget "CrownLockTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				561F852566CE4CFFBCA865CC /* Debug */,
 				84328CC60C18E9BF2A057D6F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		5FDEFED2EB0E6EB7BA01EB0B /* Build configuration list for PBXNativeTarget "CrownLockWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				835F1436B0DEF82BFF5E2D6D /* Debug */,
+				20A7CE47E2B682CAC0DA429F /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

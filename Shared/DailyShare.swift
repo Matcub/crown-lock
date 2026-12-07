@@ -6,8 +6,9 @@ enum DailyShare {
     static func text(for record: DailyRecord, streak: Int) -> String {
         let date = record.day.date()?.formatted(.dateTime.month(.abbreviated).day()) ?? ""
         var lines = ["Crown Lock daily · \(date)"]
-        let flawless = record.strikes == 0 ? " · flawless" : " · \(record.strikes) strike\(record.strikes == 1 ? "" : "s")"
-        lines.append("🔓 \(record.tier.name) lock cracked in \(formatSeconds(record.seconds))\(flawless)")
+        let strikes = record.strikes == 1 ? "1 strike" : "\(record.strikes) strikes"
+        let result = record.strikes == 0 ? "flawless" : strikes
+        lines.append("🔓 \(record.tier.name) lock cracked in \(formatSeconds(record.seconds)) · \(result)")
         if streak > 1 {
             lines.append("🔥 \(streak)-day streak")
         }
