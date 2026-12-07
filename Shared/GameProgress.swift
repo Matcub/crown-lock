@@ -60,39 +60,6 @@ struct GameProgress: Codable, Equatable, Sendable {
         dailies[new.day.value] = new
     }
 
-    /// Consecutive days cracked, ending today (or yesterday, if today
-    /// isn't done yet, so the streak doesn't look broken in the morning).
-    func dailyStreak(today: DayKey = .today()) -> Int {
-        var day = dailies[today.value] != nil ? today : today.adding(days: -1)
-        var streak = 0
-        while let current = day, dailies[current.value] != nil {
-            streak += 1
-            day = current.adding(days: -1)
-        }
-        return streak
-    }
-
-    var bestDailyStreak: Int {
-        let days = dailies.values.map(\.day).sorted()
-        var best = 0
-        var run = 0
-        var previous: DayKey?
-        for day in days {
-            run = (previous?.adding(days: 1) == day) ? run + 1 : 1
-            best = max(best, run)
-            previous = day
-        }
-        return best
-    }
-
-    /// The last `count` days, oldest first, with whether each was cracked.
-    func recentDays(_ count: Int, today: DayKey = .today()) -> [(day: DayKey, done: Bool)] {
-        (0..<count).reversed().compactMap { offset in
-            guard let day = today.adding(days: -offset) else { return nil }
-            return (day, dailies[day.value] != nil)
-        }
-    }
-
     // MARK: Sync
 
     func merged(with other: GameProgress) -> GameProgress {

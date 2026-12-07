@@ -6,7 +6,7 @@ struct DailyCard: View {
     /// The rules today's daily will be played at, from your current level.
     let rules: LockRules
     let streak: Int
-    let week: [(day: DayKey, done: Bool)]
+    let week: [StreakDay]
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -40,21 +40,45 @@ struct DailyCard: View {
             HStack(spacing: 0) {
                 ForEach(week, id: \.day) { entry in
                     VStack(spacing: 4) {
-                        Image(systemName: entry.done ? "checkmark.circle.fill" : "circle")
+                        Image(systemName: symbol(for: entry.state))
                             .font(.title3)
-                            .foregroundStyle(entry.done ? Color.orange : Color.secondary.opacity(0.5))
+                            .foregroundStyle(color(for: entry.state))
                         Text(weekday(entry.day))
                             .font(.caption2)
                             .foregroundStyle(.secondary)
                     }
                     .frame(maxWidth: .infinity)
                     .accessibilityElement(children: .ignore)
-                    .accessibilityLabel("\(weekday(entry.day)), \(entry.done ? "cracked" : "not cracked")")
+                    .accessibilityLabel("\(weekday(entry.day)), \(label(for: entry.state))")
                 }
             }
         }
         .padding()
         .background(.fill.tertiary, in: .rect(cornerRadius: 16))
+    }
+
+    private func symbol(for state: StreakDay.State) -> String {
+        switch state {
+        case .cracked: "checkmark.circle.fill"
+        case .frozen: "snowflake.circle.fill"
+        case .missed: "circle"
+        }
+    }
+
+    private func color(for state: StreakDay.State) -> Color {
+        switch state {
+        case .cracked: .orange
+        case .frozen: .cyan
+        case .missed: .secondary.opacity(0.5)
+        }
+    }
+
+    private func label(for state: StreakDay.State) -> String {
+        switch state {
+        case .cracked: "cracked"
+        case .frozen: "missed, saved by a streak freeze"
+        case .missed: "not cracked"
+        }
     }
 
     private func weekday(_ day: DayKey) -> String {

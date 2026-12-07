@@ -19,6 +19,18 @@ struct DayKey: Codable, Hashable, Comparable, Sendable {
     var month: Int { value / 100 % 100 }
     var day: Int { value % 100 }
 
+    /// Days since 1970-01-01, counted on the calendar alone (no time zones),
+    /// so the gap between two days is a plain subtraction.
+    var ordinal: Int {
+        let shiftedYear = month <= 2 ? year - 1 : year
+        let era = (shiftedYear >= 0 ? shiftedYear : shiftedYear - 399) / 400
+        let yearOfEra = shiftedYear - era * 400
+        let monthIndex = (month + 9) % 12
+        let dayOfYear = (153 * monthIndex + 2) / 5 + day - 1
+        let dayOfEra = yearOfEra * 365 + yearOfEra / 4 - yearOfEra / 100 + dayOfYear
+        return era * 146_097 + dayOfEra - 719_468
+    }
+
     func date(calendar: Calendar = .current) -> Date? {
         calendar.date(from: DateComponents(year: year, month: month, day: day))
     }

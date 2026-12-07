@@ -21,6 +21,7 @@
 		35A359CA96EF29FFB5FF1766 /* AchievementTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD84B759D62CB97D6CD4A8F5 /* AchievementTests.swift */; };
 		3A434B238C248659665DFE5F /* CrownLockWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0EE9C5566DFBDC306D287EE /* CrownLockWatchApp.swift */; };
 		3F22DAC6A19BEAF854A06EE2 /* ProgressStore+WatchSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88AC7326890BDCC0055353DA /* ProgressStore+WatchSync.swift */; };
+		42DA129755976FC65523C362 /* GameProgress+Streaks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6967E389ED82FCBB6A2E48B5 /* GameProgress+Streaks.swift */; };
 		4322AA40188CBD0ACEFDDF48 /* VaultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 981C7D3219C0A6607617E623 /* VaultView.swift */; };
 		481A20070F781022B541D569 /* CrackRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50D9066FB88D99CA17432A25 /* CrackRecord.swift */; };
 		4BA313383DB53FC8270FB705 /* DailyCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9100AD91AAFECFA702080C9 /* DailyCard.swift */; };
@@ -29,6 +30,7 @@
 		577E896741C3A6D0A4271597 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B28922CD1B5E0A0FF42FC7C /* HomeView.swift */; };
 		57902758ABF84EB1CE9A3D21 /* LockTierTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAA63894F8905330A07D04D7 /* LockTierTests.swift */; };
 		57C6BEE7AB3604030BC684A6 /* LockSpec.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1B2B75B4641AA51EAD47201 /* LockSpec.swift */; };
+		5C50F3993299162AFA330F80 /* GameProgress+Streaks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6967E389ED82FCBB6A2E48B5 /* GameProgress+Streaks.swift */; };
 		5DB451A8B4B7CFB7AA3C641D /* SplitMix64.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2728FE5F99F875FCDA1061BF /* SplitMix64.swift */; };
 		5E0F00C0F8C7631546CD7395 /* LockRulesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB59DB48CFE86ECF09BA6594 /* LockRulesTests.swift */; };
 		609B1FC2A4E7F1771E246FCA /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEDC51C169DE0BAA9102F438 /* SettingsView.swift */; };
@@ -128,6 +130,7 @@
 		50D9066FB88D99CA17432A25 /* CrackRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CrackRecord.swift; sourceTree = "<group>"; };
 		52BD0FFFF60448D8B6395816 /* Achievement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Achievement.swift; sourceTree = "<group>"; };
 		6967492A27B4FB920EB4540E /* AchievementBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AchievementBadge.swift; sourceTree = "<group>"; };
+		6967E389ED82FCBB6A2E48B5 /* GameProgress+Streaks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "GameProgress+Streaks.swift"; sourceTree = "<group>"; };
 		6EA196BC5264FCAF3970D5C5 /* AchievementsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AchievementsView.swift; sourceTree = "<group>"; };
 		7128525B5D0DFA8BC014D040 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		88AC7326890BDCC0055353DA /* ProgressStore+WatchSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ProgressStore+WatchSync.swift"; sourceTree = "<group>"; };
@@ -228,6 +231,7 @@
 				D5CD6F6EB8A97CE8186D30AF /* DayKey.swift */,
 				357C6675B67FF9369CBA5229 /* GameProgress.swift */,
 				C5C22CBC2F4E1F1A7D462887 /* GameProgress+Achievements.swift */,
+				6967E389ED82FCBB6A2E48B5 /* GameProgress+Streaks.swift */,
 				F837A7F3217E3E7AA4A4EA34 /* GlassCompat.swift */,
 				FC8B4C9C404C92A45549A2F5 /* LockRules.swift */,
 				D1B2B75B4641AA51EAD47201 /* LockSpec.swift */,
@@ -408,6 +412,7 @@
 				75DB14CA6ABD2D00B11AB2EE /* DayKey.swift in Sources */,
 				797BA1D4B4A7077786E67296 /* DialView.swift in Sources */,
 				89B55DE50AEF2E91C7EE2A45 /* GameProgress+Achievements.swift in Sources */,
+				5C50F3993299162AFA330F80 /* GameProgress+Streaks.swift in Sources */,
 				19E0181933BBEC22084BF6CF /* GameProgress.swift in Sources */,
 				7ED155CAA1DEAFC9A6952AB5 /* GlassCompat.swift in Sources */,
 				577E896741C3A6D0A4271597 /* HomeView.swift in Sources */,
@@ -443,6 +448,7 @@
 				3003D02A1D0F250EE8459B6A /* DailyRecord.swift in Sources */,
 				D70DD96C9DA12D4BDE798743 /* DayKey.swift in Sources */,
 				E37BFE63EF339DABC3EF8B8B /* GameProgress+Achievements.swift in Sources */,
+				42DA129755976FC65523C362 /* GameProgress+Streaks.swift in Sources */,
 				727DDDA7A78BDC56FBEB7DDA /* GameProgress.swift in Sources */,
 				EA7A48A69E4DB0E19A9CEA20 /* GlassCompat.swift in Sources */,
 				34CC3B28915B84101A363F12 /* LockCard.swift in Sources */,

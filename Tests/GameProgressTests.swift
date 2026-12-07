@@ -65,7 +65,43 @@ struct GameProgressTests {
         #expect(progress.dailyStreak(today: DayKey(value: 2026_12_07)) == 4)
         progress.recordDaily(daily(2026_12_07))
         #expect(progress.dailyStreak(today: DayKey(value: 2026_12_07)) == 5)
-        #expect(progress.dailyStreak(today: DayKey(value: 2026_12_09)) == 0)
+        // Missing the 8th is covered by a freeze until the 9th ends.
+        #expect(progress.dailyStreak(today: DayKey(value: 2026_12_09)) == 5)
+        #expect(progress.dailyStreak(today: DayKey(value: 2026_12_10)) == 0)
+    }
+
+    @Test func aFreezeBridgesOneMissedDay() {
+        var progress = GameProgress()
+        for value in [2026_11_01, 2026_11_02, 2026_11_04, 2026_11_05] { progress.recordDaily(daily(value)) }
+        #expect(progress.bestDailyStreak == 4)
+        #expect(progress.dailyStreak(today: DayKey(value: 2026_11_06)) == 4)
+        let states = progress.recentDays(5, today: DayKey(value: 2026_11_05)).map(\.state)
+        #expect(states == [.cracked, .cracked, .frozen, .cracked, .cracked])
+    }
+
+    @Test func onlyOneFreezePerWeek() {
+        var progress = GameProgress()
+        for value in [2026_11_01, 2026_11_02, 2026_11_04, 2026_11_06, 2026_11_07] {
+            progress.recordDaily(daily(value))
+        }
+        // The 3rd is frozen; the 5th is too soon for another, so the streak restarts on the 6th.
+        #expect(progress.bestDailyStreak == 3)
+        #expect(progress.dailyStreak(today: DayKey(value: 2026_11_07)) == 2)
+    }
+
+    @Test func twoMissedDaysInARowBreakTheStreak() {
+        var progress = GameProgress()
+        for value in [2026_11_01, 2026_11_02, 2026_11_05] { progress.recordDaily(daily(value)) }
+        #expect(progress.bestDailyStreak == 2)
+        #expect(progress.dailyStreak(today: DayKey(value: 2026_11_05)) == 1)
+    }
+
+    @Test func streakIsAtRiskOnlyWhenTodayIsOpen() {
+        var progress = GameProgress()
+        for value in [2026_11_01, 2026_11_02] { progress.recordDaily(daily(value)) }
+        #expect(progress.isStreakAtRisk(today: DayKey(value: 2026_11_03)))
+        #expect(!progress.isStreakAtRisk(today: DayKey(value: 2026_11_02)))
+        #expect(!GameProgress().isStreakAtRisk(today: DayKey(value: 2026_11_03)))
     }
 
     @Test func bestStreakSurvivesABreak() {

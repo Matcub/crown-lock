@@ -23,3 +23,12 @@ struct DayKeyTests {
         #expect(DayKey(date: date, calendar: calendar) == day)
     }
 }
+
+struct DayKeyOrdinalTests {
+    @Test func ordinalCountsDaysSince1970() {
+        #expect(DayKey(value: 1970_01_01).ordinal == 0)
+        #expect(DayKey(value: 2000_03_01).ordinal - DayKey(value: 2000_02_28).ordinal == 2)
+        #expect(DayKey(value: 2027_01_01).ordinal - DayKey(value: 2026_12_31).ordinal == 1)
+        #expect(DayKey(value: 2025_01_01).ordinal - DayKey(value: 2024_01_01).ordinal == 366)
+    }
+}
