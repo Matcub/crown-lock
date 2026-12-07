@@ -23,10 +23,12 @@
 		5307016C2BEE53AB425668C1 /* DailySection.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0362C3063300D4DDA4D6F3D /* DailySection.swift */; };
 		5692F19FBA0BBC9A78FF30BF /* SplitMix64.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2728FE5F99F875FCDA1061BF /* SplitMix64.swift */; };
 		577E896741C3A6D0A4271597 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B28922CD1B5E0A0FF42FC7C /* HomeView.swift */; };
+		57902758ABF84EB1CE9A3D21 /* LockTierTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAA63894F8905330A07D04D7 /* LockTierTests.swift */; };
 		57C6BEE7AB3604030BC684A6 /* LockSpec.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1B2B75B4641AA51EAD47201 /* LockSpec.swift */; };
 		5DB451A8B4B7CFB7AA3C641D /* SplitMix64.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2728FE5F99F875FCDA1061BF /* SplitMix64.swift */; };
 		5E0F00C0F8C7631546CD7395 /* LockRulesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB59DB48CFE86ECF09BA6594 /* LockRulesTests.swift */; };
 		609B1FC2A4E7F1771E246FCA /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEDC51C169DE0BAA9102F438 /* SettingsView.swift */; };
+		64D74C57D3C0832275A67199 /* LockTier+Catalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 270EEDF1268105681AEBE1B2 /* LockTier+Catalog.swift */; };
 		64DFA5D33B4E71EC0EF5EDF8 /* LockTier.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDFFDE69E5B1811D0C8422CB /* LockTier.swift */; };
 		69B9A7D31261F50AE9F0CA8A /* ProgressStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8AA88D77236406593E57F32 /* ProgressStore.swift */; };
 		727DDDA7A78BDC56FBEB7DDA /* GameProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 357C6675B67FF9369CBA5229 /* GameProgress.swift */; };
@@ -48,6 +50,7 @@
 		B5A11F1BC8B7F6AC75448396 /* StatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C622EC36F2B5843C1DCC984 /* StatsView.swift */; };
 		BA73EDA9BE24569A3A78F498 /* CrownLockApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37D04245EE1EE220634962B8 /* CrownLockApp.swift */; };
 		BCE3D0632F440E727A23D085 /* AchievementsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EA196BC5264FCAF3970D5C5 /* AchievementsView.swift */; };
+		C5FA76CFFD829C1AB9E27769 /* LockTier+Catalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 270EEDF1268105681AEBE1B2 /* LockTier+Catalog.swift */; };
 		CAF58524849C880A1051B972 /* DayKeyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E09E205E5EFB7559DCB73AD6 /* DayKeyTests.swift */; };
 		CC9DED45E85F4DDC19FB24B8 /* CrownLockWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = F356F5067924E2E6E3E0FD8E /* CrownLockWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		CEA99CA35B1EE67EF852819F /* CrackRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50D9066FB88D99CA17432A25 /* CrackRecord.swift */; };
@@ -103,6 +106,7 @@
 		1971C1E0CF644BF9DB1E08FF /* LockCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LockCard.swift; sourceTree = "<group>"; };
 		1A05396313FCFB3F398900F4 /* GameProgressTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameProgressTests.swift; sourceTree = "<group>"; };
 		1C622EC36F2B5843C1DCC984 /* StatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsView.swift; sourceTree = "<group>"; };
+		270EEDF1268105681AEBE1B2 /* LockTier+Catalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LockTier+Catalog.swift"; sourceTree = "<group>"; };
 		2728FE5F99F875FCDA1061BF /* SplitMix64.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplitMix64.swift; sourceTree = "<group>"; };
 		30F37E5D4FB0DB69791560F6 /* LockSpecTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LockSpecTests.swift; sourceTree = "<group>"; };
 		357C6675B67FF9369CBA5229 /* GameProgress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameProgress.swift; sourceTree = "<group>"; };
@@ -135,6 +139,7 @@
 		E0EE9C5566DFBDC306D287EE /* CrownLockWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CrownLockWatchApp.swift; sourceTree = "<group>"; };
 		E835092F69C7810E8251DEAD /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
 		E9100AD91AAFECFA702080C9 /* DailyCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyCard.swift; sourceTree = "<group>"; };
+		EAA63894F8905330A07D04D7 /* LockTierTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LockTierTests.swift; sourceTree = "<group>"; };
 		EBEFFBBEEBFC42989B482FDF /* ReminderScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderScheduler.swift; sourceTree = "<group>"; };
 		EEEA88A7E18A66C078EBA214 /* AchievementsListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AchievementsListView.swift; sourceTree = "<group>"; };
 		F356F5067924E2E6E3E0FD8E /* CrownLockWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CrownLockWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -214,6 +219,7 @@
 				FC8B4C9C404C92A45549A2F5 /* LockRules.swift */,
 				D1B2B75B4641AA51EAD47201 /* LockSpec.swift */,
 				CDFFDE69E5B1811D0C8422CB /* LockTier.swift */,
+				270EEDF1268105681AEBE1B2 /* LockTier+Catalog.swift */,
 				B8AA88D77236406593E57F32 /* ProgressStore.swift */,
 				EBEFFBBEEBFC42989B482FDF /* ReminderScheduler.swift */,
 				2728FE5F99F875FCDA1061BF /* SplitMix64.swift */,
@@ -230,6 +236,7 @@
 				1A05396313FCFB3F398900F4 /* GameProgressTests.swift */,
 				CB59DB48CFE86ECF09BA6594 /* LockRulesTests.swift */,
 				30F37E5D4FB0DB69791560F6 /* LockSpecTests.swift */,
+				EAA63894F8905330A07D04D7 /* LockTierTests.swift */,
 			);
 			path = Tests;
 			sourceTree = "<group>";
@@ -366,6 +373,7 @@
 				74E22651A60D1EDE0FF0D72F /* GameProgressTests.swift in Sources */,
 				5E0F00C0F8C7631546CD7395 /* LockRulesTests.swift in Sources */,
 				2C0D777110F46FC953642E11 /* LockSpecTests.swift in Sources */,
+				57902758ABF84EB1CE9A3D21 /* LockTierTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -391,6 +399,7 @@
 				90D17E32DC3CB0523E2FDF18 /* LockGameView.swift in Sources */,
 				EBF50A0A99AB6D722862F98A /* LockRules.swift in Sources */,
 				E89BEE58E3536AE79771A5F4 /* LockSpec.swift in Sources */,
+				64D74C57D3C0832275A67199 /* LockTier+Catalog.swift in Sources */,
 				64DFA5D33B4E71EC0EF5EDF8 /* LockTier.swift in Sources */,
 				69B9A7D31261F50AE9F0CA8A /* ProgressStore.swift in Sources */,
 				DEE5608D1AF0A85437150AE4 /* ReminderScheduler.swift in Sources */,
@@ -419,6 +428,7 @@
 				34CC3B28915B84101A363F12 /* LockCard.swift in Sources */,
 				D41D3014C58D2FB548E67B38 /* LockRules.swift in Sources */,
 				57C6BEE7AB3604030BC684A6 /* LockSpec.swift in Sources */,
+				C5FA76CFFD829C1AB9E27769 /* LockTier+Catalog.swift in Sources */,
 				20325E6D4C22DEEEB553D713 /* LockTier.swift in Sources */,
 				B43AF8383F85E913A4A3B33C /* NextLockCard.swift in Sources */,
 				F5201042740BDB7E4982A729 /* ProgressStore.swift in Sources */,

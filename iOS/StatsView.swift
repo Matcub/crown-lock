@@ -31,8 +31,9 @@ struct StatsView: View {
                     LabeledContent("Dailies cracked", value: "\(progress.dailies.count)")
                 }
 
-                Section("By tier") {
-                    ForEach(LockTier.allCases, id: \.self) { tier in
+                Section("By tier · \(LockTier.forLevel(progress.nextLevel).number) of \(LockTier.count)") {
+                    // Only tiers you've reached; there are 100.
+                    ForEach(LockTier.allCases.filter { $0 <= LockTier.forLevel(progress.nextLevel) }) { tier in
                         HStack {
                             Label(tier.name, systemImage: tier.symbol)
                                 .foregroundStyle(tier.color)

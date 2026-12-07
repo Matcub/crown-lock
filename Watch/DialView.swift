@@ -81,6 +81,6 @@ struct DialView: View {
 }
 
 #Preview {
-    DialView(number: 23, size: 60, tint: LockTier.steel.color, feel: .warm)
+    DialView(number: 23, size: 60, tint: LockTier.forLevel(100).color, feel: .warm)
         .padding()
 }

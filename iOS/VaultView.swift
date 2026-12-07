@@ -34,7 +34,7 @@ struct VaultView: View {
                 }
 
                 LazyVStack(alignment: .leading, spacing: 24) {
-                    ForEach(LockTier.allCases, id: \.self) { tier in
+                    ForEach(LockTier.allCases) { tier in
                         let tierRecords = records.filter { $0.tier == tier }
                         if !tierRecords.isEmpty {
                             section(tier: tier, records: tierRecords)
