@@ -48,9 +48,18 @@ struct StatsView: View {
                 }
 
                 Section("How to play") {
-                    Text("Turn the Digital Crown slowly. Far from a gate the dial is silent; close to one you'll feel light clicks; right on it you'll feel a firm bump. Tap the dial to set that number.")
-                    Text("From level 21, some gates are decoys that feel the same, and from level 36 there's a time limit. A wrong guess is a strike, and three strikes lock you out.")
-                    Text("Every day there's one daily lock, set to the tier you've reached. Crack it on consecutive days to build a streak.")
+                    Text("""
+                    Turn the Digital Crown slowly. Far from a gate the dial is silent; close to one you'll feel \
+                    light clicks; right on it you'll feel a firm bump. Tap the dial to set that number.
+                    """)
+                    Text("""
+                    From level 21, some gates are decoys that feel the same, and from level 36 there's a time \
+                    limit. A wrong guess is a strike, and three strikes lock you out.
+                    """)
+                    Text("""
+                    Every day there's one daily lock, set to the tier you've reached. Crack it on \
+                    consecutive days to build a streak, and earn badges at 3, 7, 14 and 30 days and beyond.
+                    """)
                 }
                 .font(.subheadline)
             }

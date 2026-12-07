@@ -25,7 +25,7 @@ extension Achievement {
             Achievement(kind: .level, threshold: LockRules.hardestLevel, title: "Maximum Security",
                         detail: "Cracked a lock at the hardest settings", symbol: "bolt.shield.fill"),
             Achievement(kind: .level, threshold: legendLevel, title: "Legend of the Vault",
-                        detail: "Cracked level \(legendLevel.formatted())", symbol: "infinity"),
+                        detail: "Cracked level \(legendLevel.formatted())", symbol: "infinity")
         ]
         // Finishing each tier before the Vault, which never ends.
         let cleared = LockTier.allCases.compactMap { tier -> Achievement? in
@@ -56,20 +56,21 @@ extension Achievement {
     private static let daysPerYear = 365
 
     private static let namedStreaks: [Int: Achievement] = {
-        let list: [(days: Int, title: String, symbol: String)] = [
-            (3, "Warming Up", "flame"),
-            (7, "Full Week", "flame.fill"),
-            (14, "Fortnight", "flame.fill"),
-            (30, "Month of Locks", "calendar"),
-            (60, "Two Months", "calendar"),
-            (100, "Triple Digits", "rosette"),
-            (182, "Half a Year", "calendar.circle"),
-            (daysPerYear, "Year of Locks", "flame.circle.fill"),
+        let list = [
+            streak(3, "Warming Up", "flame"),
+            streak(7, "Full Week", "flame.fill"),
+            streak(14, "Fortnight", "flame.fill"),
+            streak(30, "Month of Locks", "calendar"),
+            streak(60, "Two Months", "calendar"),
+            streak(100, "Triple Digits", "rosette"),
+            streak(182, "Half a Year", "calendar.circle"),
+            streak(daysPerYear, "Year of Locks", "flame.circle.fill")
         ]
-        return Dictionary(uniqueKeysWithValues: list.map { item in
-            (item.days, Achievement(kind: .streak, threshold: item.days, title: item.title,
-                                    detail: "Cracked the daily \(item.days) days in a row",
-                                    symbol: item.symbol))
-        })
+        return Dictionary(uniqueKeysWithValues: list.map { ($0.threshold, $0) })
     }()
+
+    private static func streak(_ days: Int, _ title: String, _ symbol: String) -> Achievement {
+        Achievement(kind: .streak, threshold: days, title: title,
+                    detail: "Cracked the daily \(days) days in a row", symbol: symbol)
+    }
 }

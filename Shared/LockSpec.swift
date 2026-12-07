@@ -85,7 +85,7 @@ struct LockSpec: Hashable, Sendable, Identifiable {
 }
 
 /// Distance between two dial numbers, going the short way round.
-func circularDistance(_ a: Int, _ b: Int, size: Int) -> Int {
-    let d = abs(a - b) % size
-    return min(d, size - d)
+func circularDistance(_ first: Int, _ second: Int, size: Int) -> Int {
+    let gap = abs(first - second) % size
+    return min(gap, size - gap)
 }

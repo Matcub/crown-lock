@@ -55,13 +55,13 @@ struct LockRules: Hashable, Sendable {
 
     static func forLevel(_ level: Int) -> LockRules {
         let level = max(level, 1)
-        let n = level - 1
+        let steps = level - 1
 
         // 2 pins → 3 at 16 → 4 at 41 → 5 at 71 → 6 at 121 → 7 at 161 → 8 at 211.
         let pinThresholds = [16, 41, 71, 121, 161, 211]
         let pinCount = min(maxPins, 2 + pinThresholds.filter { level >= $0 }.count)
         // 40 numbers, +10 every 15 levels (16, 31, 46, 61, 76, 91) up to 100.
-        let dialSize = min(maxDial, 40 + 10 * (n / 15))
+        let dialSize = min(maxDial, 40 + 10 * (steps / 15))
         // No decoys before level 21, then one more every 20 levels, up to 8 (level 161).
         let decoys = level < firstDecoyLevel ? 0 : min(maxDecoys, 1 + (level - firstDecoyLevel) / 20)
         // Clicks start 7 away, narrowing by one at 11, 31, 51, 71, 91 and 111.

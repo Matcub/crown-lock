@@ -20,10 +20,10 @@ struct GameProgress: Codable, Equatable, Sendable {
 
     // Decoded by hand so progress saved before dailies existed still loads.
     init(from decoder: Decoder) throws {
-        let c = try decoder.container(keyedBy: CodingKeys.self)
-        records = try c.decodeIfPresent([Int: CrackRecord].self, forKey: .records) ?? [:]
-        dailies = try c.decodeIfPresent([Int: DailyRecord].self, forKey: .dailies) ?? [:]
-        epoch = try c.decodeIfPresent(Date.self, forKey: .epoch) ?? .distantPast
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        records = try container.decodeIfPresent([Int: CrackRecord].self, forKey: .records) ?? [:]
+        dailies = try container.decodeIfPresent([Int: DailyRecord].self, forKey: .dailies) ?? [:]
+        epoch = try container.decodeIfPresent(Date.self, forKey: .epoch) ?? .distantPast
     }
 
     // MARK: Campaign

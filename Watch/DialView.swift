@@ -18,17 +18,17 @@ struct DialView: View {
                     .fill(.gray.opacity(0.18))
 
                 ZStack {
-                    ForEach(0..<size, id: \.self) { i in
-                        tick(for: i)
+                    ForEach(0..<size, id: \.self) { index in
+                        tick(for: index)
                             .offset(y: -radius + 7)
-                            .rotationEffect(angle(for: i))
+                            .rotationEffect(angle(for: index))
                     }
-                    ForEach(Array(stride(from: 0, to: size, by: 10)), id: \.self) { i in
-                        Text("\(i)")
+                    ForEach(Array(stride(from: 0, to: size, by: 10)), id: \.self) { index in
+                        Text("\(index)")
                             .font(.system(size: 9, weight: .semibold, design: .rounded))
                             .foregroundStyle(.secondary)
                             .offset(y: -radius + 20)
-                            .rotationEffect(angle(for: i))
+                            .rotationEffect(angle(for: index))
                     }
                 }
                 .rotationEffect(-angle(for: number))
@@ -56,14 +56,14 @@ struct DialView: View {
         .accessibilityLabel("Dial at \(number)")
     }
 
-    private func angle(for i: Int) -> Angle {
-        .degrees(Double(i) / Double(size) * 360)
+    private func angle(for index: Int) -> Angle {
+        .degrees(Double(index) / Double(size) * 360)
     }
 
     @ViewBuilder
-    private func tick(for i: Int) -> some View {
-        let major = i % 10 == 0
-        let mid = i % 5 == 0
+    private func tick(for index: Int) -> some View {
+        let major = index % 10 == 0
+        let mid = index % 5 == 0
         Capsule()
             .fill(major ? tint : Color.secondary)
             .frame(width: major ? 2 : 1, height: major ? 8 : (mid ? 5 : 3))

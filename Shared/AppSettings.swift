@@ -26,12 +26,13 @@ struct AppSettings: Codable, Equatable, Sendable {
 
     // Decoded by hand so settings saved by older versions still load.
     init(from decoder: Decoder) throws {
-        let c = try decoder.container(keyedBy: CodingKeys.self)
+        let container = try decoder.container(keyedBy: CodingKeys.self)
         let defaults = AppSettings()
-        remindersEnabled = try c.decodeIfPresent(Bool.self, forKey: .remindersEnabled) ?? defaults.remindersEnabled
-        reminderHour = try c.decodeIfPresent(Int.self, forKey: .reminderHour) ?? defaults.reminderHour
-        reminderMinute = try c.decodeIfPresent(Int.self, forKey: .reminderMinute) ?? defaults.reminderMinute
-        storage = try c.decodeIfPresent(Storage.self, forKey: .storage) ?? defaults.storage
-        updatedAt = try c.decodeIfPresent(Date.self, forKey: .updatedAt) ?? defaults.updatedAt
+        remindersEnabled = try container.decodeIfPresent(Bool.self, forKey: .remindersEnabled)
+            ?? defaults.remindersEnabled
+        reminderHour = try container.decodeIfPresent(Int.self, forKey: .reminderHour) ?? defaults.reminderHour
+        reminderMinute = try container.decodeIfPresent(Int.self, forKey: .reminderMinute) ?? defaults.reminderMinute
+        storage = try container.decodeIfPresent(Storage.self, forKey: .storage) ?? defaults.storage
+        updatedAt = try container.decodeIfPresent(Date.self, forKey: .updatedAt) ?? defaults.updatedAt
     }
 }

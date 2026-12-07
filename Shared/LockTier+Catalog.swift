@@ -41,6 +41,6 @@ extension LockTier {
         ("Supernova", 0xFF6640), ("Galaxy", 0x7F66E6), ("Nova", 0xFFD24D), ("Singularity", 0xA680D9),
         ("Infinity", 0x4DE6D9), ("Eternity", 0xD9A6FF), ("Mythic", 0xF2668C),
         // Never ends
-        ("Vault", 0xD94D4D),
+        ("Vault", 0xD94D4D)
     ]
 }

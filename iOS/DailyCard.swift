@@ -23,7 +23,8 @@ struct DailyCard: View {
             }
 
             if let record {
-                Text("Cracked in \(formatSeconds(record.seconds)) at \(record.tier.name)\(record.strikes == 0 ? ", flawless" : "")")
+                let flawless = record.strikes == 0 ? ", flawless" : ""
+                Text("Cracked in \(formatSeconds(record.seconds)) at \(record.tier.name)\(flawless)")
                     .font(.subheadline)
                 Text("A new lock unlocks tomorrow.")
                     .font(.footnote)

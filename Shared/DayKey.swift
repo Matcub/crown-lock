@@ -7,8 +7,8 @@ struct DayKey: Codable, Hashable, Comparable, Sendable {
     init(value: Int) { self.value = value }
 
     init(date: Date, calendar: Calendar = .current) {
-        let c = calendar.dateComponents([.year, .month, .day], from: date)
-        value = (c.year ?? 0) * 10_000 + (c.month ?? 0) * 100 + (c.day ?? 0)
+        let parts = calendar.dateComponents([.year, .month, .day], from: date)
+        value = (parts.year ?? 0) * 10_000 + (parts.month ?? 0) * 100 + (parts.day ?? 0)
     }
 
     static func today() -> DayKey { DayKey(date: .now) }

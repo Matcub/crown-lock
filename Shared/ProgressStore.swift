@@ -4,6 +4,9 @@ import WatchConnectivity
 
 /// Owns progress and settings.
 ///
+/// Watch sync lives in `ProgressStore+WatchSync.swift` and iCloud in
+/// `ProgressStore+Cloud.swift`.
+///
 /// - Always saved on the device (UserDefaults).
 /// - Synced with the paired device through WatchConnectivity's application
 ///   context (latest state, merged on arrival).
@@ -16,11 +19,12 @@ final class ProgressStore: NSObject {
 
     private(set) var progress: GameProgress
     private(set) var settings: AppSettings
-    private(set) var isPaired = false
+    /// Whether a paired device is there to sync with. Set by watch sync.
+    var isPaired = false
 
     @ObservationIgnored private var reminderTask: Task<Void, Never>?
     #if os(iOS)
-    @ObservationIgnored private var cloudObserver: (any NSObjectProtocol)?
+    @ObservationIgnored var cloudObserver: (any NSObjectProtocol)?
     #endif
 
     // v3: 100 tiers. Saves under an older key are reset once on upgrade
@@ -28,8 +32,6 @@ final class ProgressStore: NSObject {
     nonisolated private static let progressKey = "progress.v3"
     nonisolated private static let legacyProgressKeys = ["progress.v1", "progress.v2"]
     nonisolated private static let settingsKey = "settings.v1"
-    nonisolated private static let progressContextKey = "progress"
-    nonisolated private static let settingsContextKey = "settings"
 
     override init() {
         progress = Self.loadProgress()
@@ -82,7 +84,7 @@ final class ProgressStore: NSObject {
         updateReminders()
     }
 
-    // MARK: - Private
+    // MARK: - Changes
 
     private func progressChanged() {
         saveProgress()
@@ -90,7 +92,8 @@ final class ProgressStore: NSObject {
         updateReminders()
     }
 
-    private func apply(_ remote: GameProgress) {
+    /// Merges progress from the other device or iCloud.
+    func apply(_ remote: GameProgress) {
         let merged = progress.merged(with: remote)
         guard merged != progress else { return }
         progress = merged
@@ -98,7 +101,8 @@ final class ProgressStore: NSObject {
         progressChanged()
     }
 
-    private func apply(_ remote: AppSettings) {
+    /// Adopts settings from the other device if they're newer.
+    func apply(_ remote: AppSettings) {
         guard remote.updatedAt > settings.updatedAt else { return }
         adoptSettings(remote)
     }
@@ -137,33 +141,6 @@ final class ProgressStore: NSObject {
         }
     }
 
-    // MARK: - Watch sync
-
-    private func push() {
-        let session = WCSession.default
-        guard WCSession.isSupported(), session.activationState == .activated,
-              let progressData = try? JSONEncoder().encode(progress),
-              let settingsData = try? JSONEncoder().encode(settings) else { return }
-        #if os(iOS)
-        guard session.isPaired, session.isWatchAppInstalled else { return }
-        #endif
-        try? session.updateApplicationContext([
-            Self.progressContextKey: progressData,
-            Self.settingsContextKey: settingsData,
-        ])
-    }
-
-    private func received(progress remoteProgress: GameProgress?, settings remoteSettings: AppSettings?) {
-        if let remoteSettings { apply(remoteSettings) }
-        if let remoteProgress { apply(remoteProgress) }
-    }
-
-    private func sessionActivated(paired: Bool, progress: GameProgress?, settings: AppSettings?) {
-        isPaired = paired
-        received(progress: progress, settings: settings)
-        push()
-    }
-
     // MARK: - Storage helpers
 
     /// The saved progress. A save from an older version is replaced by a
@@ -192,103 +169,4 @@ final class ProgressStore: NSObject {
         UserDefaults.standard.set(data, forKey: key)
     }
 
-    nonisolated private static func decode<T: Decodable>(_ type: T.Type, from context: [String: Any], key: String) -> T? {
-        guard let data = context[key] as? Data else { return nil }
-        return try? JSONDecoder().decode(type, from: data)
-    }
-}
-
-// MARK: - iCloud (iPhone)
-
-#if os(iOS)
-extension ProgressStore {
-    /// Whether this build carries the iCloud entitlement (ICLOUD flag; it
-    /// needs a paid developer team). Without it everything stays on device.
-    nonisolated static var iCloudBuildEnabled: Bool {
-        #if ICLOUD
-        true
-        #else
-        false
-        #endif
-    }
-
-    /// Whether the device is signed in to iCloud.
-    var isICloudAvailable: Bool { FileManager.default.ubiquityIdentityToken != nil }
-
-    private var cloud: NSUbiquitousKeyValueStore { .default }
-
-    private var usesCloud: Bool { Self.iCloudBuildEnabled && settings.storage == .iCloud }
-
-    fileprivate func startCloud() {
-        guard Self.iCloudBuildEnabled else { return }
-        cloudObserver = NotificationCenter.default.addObserver(
-            forName: NSUbiquitousKeyValueStore.didChangeExternallyNotification,
-            object: NSUbiquitousKeyValueStore.default,
-            queue: .main
-        ) { [weak self] _ in
-            MainActor.assumeIsolated { self?.pullFromCloud() }
-        }
-        cloud.synchronize()
-        pullFromCloud()
-    }
-
-    fileprivate func pullFromCloud() {
-        guard usesCloud,
-              let data = cloud.data(forKey: Self.cloudKey),
-              let remote = try? JSONDecoder().decode(GameProgress.self, from: data) else { return }
-        apply(remote)
-    }
-
-    fileprivate func pushToCloud() {
-        guard usesCloud,
-              let data = try? JSONEncoder().encode(progress) else { return }
-        cloud.set(data, forKey: Self.cloudKey)
-    }
-
-    nonisolated fileprivate static var cloudKey: String { "progress.v3" }
-}
-#endif
-
-// MARK: - WCSessionDelegate
-
-extension ProgressStore: WCSessionDelegate {
-    nonisolated func session(_ session: WCSession,
-                             activationDidCompleteWith state: WCSessionActivationState,
-                             error: Error?) {
-        guard state == .activated else { return }
-        let context = session.receivedApplicationContext
-        let progress = Self.decode(GameProgress.self, from: context, key: Self.progressContextKey)
-        let settings = Self.decode(AppSettings.self, from: context, key: Self.settingsContextKey)
-        #if os(iOS)
-        let paired = session.isPaired
-        #else
-        let paired = true
-        #endif
-        Task { @MainActor in
-            self.sessionActivated(paired: paired, progress: progress, settings: settings)
-        }
-    }
-
-    nonisolated func session(_ session: WCSession, didReceiveApplicationContext context: [String: Any]) {
-        let progress = Self.decode(GameProgress.self, from: context, key: Self.progressContextKey)
-        let settings = Self.decode(AppSettings.self, from: context, key: Self.settingsContextKey)
-        Task { @MainActor in self.received(progress: progress, settings: settings) }
-    }
-
-    #if os(iOS)
-    nonisolated func sessionDidBecomeInactive(_ session: WCSession) {}
-
-    nonisolated func sessionDidDeactivate(_ session: WCSession) {
-        // Happens when the user switches watches; reconnect to the new one.
-        WCSession.default.activate()
-    }
-
-    nonisolated func sessionWatchStateDidChange(_ session: WCSession) {
-        let paired = session.isPaired
-        Task { @MainActor in
-            self.isPaired = paired
-            self.push()
-        }
-    }
-    #endif
 }

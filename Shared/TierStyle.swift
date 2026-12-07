@@ -16,7 +16,7 @@ extension LockTier {
     private static let symbols = [
         "lock", "lock.fill", "lock.circle", "lock.circle.fill", "lock.shield",
         "lock.shield.fill", "lock.rectangle", "lock.rectangle.stack",
-        "lock.square.stack", "lock.square.stack.fill",
+        "lock.square.stack", "lock.square.stack.fill"
     ]
 }
 

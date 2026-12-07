@@ -20,7 +20,14 @@ struct LockGameView: View {
                 // A scroll view keeps the result below the top bar, and lets
                 // it scroll on small watches and large text sizes.
                 ScrollView {
-                    resultView
+                    LockResultView(phase: game.phase,
+                                   tier: game.tier,
+                                   unlocked: game.unlocked,
+                                   retry: {
+                                       // A new combination, so a retry can't reuse what you found.
+                                       game = LockGame(spec: game.spec.nextAttempt())
+                                   },
+                                   done: { dismiss() })
                         .frame(maxWidth: .infinity)
                 }
             }
@@ -74,9 +81,9 @@ struct LockGameView: View {
         HStack {
             // Pins set so far.
             HStack(spacing: 3) {
-                ForEach(0..<game.pinCount, id: \.self) { i in
+                ForEach(0..<game.pinCount, id: \.self) { pin in
                     Circle()
-                        .fill(i < game.pinIndex ? game.tier.color : .gray.opacity(0.35))
+                        .fill(pin < game.pinIndex ? game.tier.color : .gray.opacity(0.35))
                         .frame(width: 6, height: 6)
                 }
             }
@@ -89,57 +96,14 @@ struct LockGameView: View {
             }
             // Strikes left.
             HStack(spacing: 2) {
-                ForEach(0..<LockRules.maxStrikes, id: \.self) { i in
-                    Image(systemName: i < game.strikes ? "xmark" : "circle.fill")
+                ForEach(0..<LockRules.maxStrikes, id: \.self) { strike in
+                    Image(systemName: strike < game.strikes ? "xmark" : "circle.fill")
                         .font(.system(size: 7, weight: .bold))
-                        .foregroundStyle(i < game.strikes ? .red : .gray.opacity(0.35))
+                        .foregroundStyle(strike < game.strikes ? .red : .gray.opacity(0.35))
                 }
             }
         }
         .padding(.horizontal, 4)
-    }
-
-    @ViewBuilder
-    private var resultView: some View {
-        VStack(spacing: 8) {
-            switch game.phase {
-            case .cracked(let seconds):
-                Image(systemName: "lock.open.fill")
-                    .font(.title)
-                    .foregroundStyle(game.tier.color)
-                Text("Cracked!")
-                    .font(.headline)
-                Text(formatSeconds(seconds))
-                    .font(.title3.monospacedDigit())
-                if let achievement = game.unlocked {
-                    UnlockedBanner(achievement: achievement)
-                }
-                Button("Done") { dismiss() }
-                    .primaryGlassButtonStyle()
-                    .tint(game.tier.color)
-            case .failed(let reason):
-                Image(systemName: "lock.fill")
-                    .font(.title)
-                    .foregroundStyle(.red)
-                Text(reason)
-                    .font(.headline)
-                GlassGroup(spacing: 4) {
-                    VStack(spacing: 6) {
-                        Button("Try again", systemImage: "arrow.counterclockwise") {
-                            // A new combination, so a retry can't reuse what you found.
-                            game = LockGame(spec: game.spec.nextAttempt())
-                        }
-                        .primaryGlassButtonStyle()
-                        .tint(game.tier.color)
-
-                        Button("Back", role: .cancel) { dismiss() }
-                            .secondaryGlassButtonStyle()
-                    }
-                }
-            case .playing:
-                EmptyView()
-            }
-        }
     }
 }
 

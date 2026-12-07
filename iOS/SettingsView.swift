@@ -31,7 +31,10 @@ struct SettingsView: View {
                             .font(.footnote.bold())
                         }
                     } else {
-                        Text("One reminder a day until you crack the daily lock. Days you've already cracked are skipped. It shows up on your Apple Watch too.")
+                        Text("""
+                        One reminder a day until you crack the daily lock. Days you've already cracked are \
+                        skipped. It shows up on your Apple Watch too.
+                        """)
                     }
                 }
 
@@ -43,7 +46,10 @@ struct SettingsView: View {
                     } header: {
                         Text("Storage")
                     } footer: {
-                        Text("Progress is saved on this iPhone and your Apple Watch. iCloud backup needs a paid Apple Developer account to switch on.")
+                        Text("""
+                        Progress is saved on this iPhone and your Apple Watch. iCloud backup needs a paid Apple \
+                        Developer account to switch on.
+                        """)
                     }
                 }
 
@@ -89,9 +95,15 @@ struct SettingsView: View {
         } footer: {
             switch settings.storage {
             case .iCloud:
-                Text("Progress is saved on this iPhone and backed up to iCloud, so it comes back if you reinstall the app or get a new iPhone.")
+                Text("""
+                Progress is saved on this iPhone and backed up to iCloud, so it comes back if you reinstall the \
+                app or get a new iPhone.
+                """)
             case .device:
-                Text("Progress is saved only on this iPhone and your Apple Watch. Deleting the app deletes it. The last iCloud backup is kept but no longer updated.")
+                Text("""
+                Progress is saved only on this iPhone and your Apple Watch. Deleting the app deletes it. The \
+                last iCloud backup is kept but no longer updated.
+                """)
             }
         }
     }
@@ -115,8 +127,9 @@ struct SettingsView: View {
 
     private var reminderTimeBinding: Binding<Date> {
         Binding {
-            let s = store.settings
-            return Calendar.current.date(from: DateComponents(hour: s.reminderHour, minute: s.reminderMinute)) ?? .now
+            let settings = store.settings
+            let time = DateComponents(hour: settings.reminderHour, minute: settings.reminderMinute)
+            return Calendar.current.date(from: time) ?? .now
         } set: { date in
             let parts = Calendar.current.dateComponents([.hour, .minute], from: date)
             store.updateSettings {

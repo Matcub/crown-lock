@@ -28,7 +28,7 @@ extension View {
 
 /// GlassEffectContainer on 26+, plain content earlier.
 struct GlassGroup<Content: View>: View {
-    var spacing: CGFloat? = nil
+    var spacing: CGFloat?
     @ViewBuilder var content: Content
 
     var body: some View {

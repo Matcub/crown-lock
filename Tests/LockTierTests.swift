@@ -27,7 +27,7 @@ struct LockTierTests {
 
     @Test func savesAsItsNumber() throws {
         let data = try JSONEncoder().encode(LockTier.forLevel(25))
-        #expect(String(decoding: data, as: UTF8.self) == "3")
+        #expect(String(bytes: data, encoding: .utf8) == "3")
         #expect(try JSONDecoder().decode(LockTier.self, from: data) == .forLevel(25))
         #expect(try JSONDecoder().decode(LockTier.self, from: Data("500".utf8)) == .last)
     }
