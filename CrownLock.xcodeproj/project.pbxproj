@@ -31,6 +31,7 @@
 		64D74C57D3C0832275A67199 /* LockTier+Catalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 270EEDF1268105681AEBE1B2 /* LockTier+Catalog.swift */; };
 		64DFA5D33B4E71EC0EF5EDF8 /* LockTier.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDFFDE69E5B1811D0C8422CB /* LockTier.swift */; };
 		69B9A7D31261F50AE9F0CA8A /* ProgressStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8AA88D77236406593E57F32 /* ProgressStore.swift */; };
+		6CB233276F149469D55F1D27 /* Achievement+Milestones.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C92D3E76EA3895AA4992D07 /* Achievement+Milestones.swift */; };
 		727DDDA7A78BDC56FBEB7DDA /* GameProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 357C6675B67FF9369CBA5229 /* GameProgress.swift */; };
 		73AC414AFF1509308C9B65C3 /* TierStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F1E6B5D833599C2FD3C26A9 /* TierStyle.swift */; };
 		74E22651A60D1EDE0FF0D72F /* GameProgressTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A05396313FCFB3F398900F4 /* GameProgressTests.swift */; };
@@ -50,6 +51,7 @@
 		B5A11F1BC8B7F6AC75448396 /* StatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C622EC36F2B5843C1DCC984 /* StatsView.swift */; };
 		BA73EDA9BE24569A3A78F498 /* CrownLockApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37D04245EE1EE220634962B8 /* CrownLockApp.swift */; };
 		BCE3D0632F440E727A23D085 /* AchievementsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EA196BC5264FCAF3970D5C5 /* AchievementsView.swift */; };
+		C3A52DA95A36B0B0F21BA1D9 /* Achievement+Milestones.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C92D3E76EA3895AA4992D07 /* Achievement+Milestones.swift */; };
 		C5FA76CFFD829C1AB9E27769 /* LockTier+Catalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 270EEDF1268105681AEBE1B2 /* LockTier+Catalog.swift */; };
 		CAF58524849C880A1051B972 /* DayKeyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E09E205E5EFB7559DCB73AD6 /* DayKeyTests.swift */; };
 		CC9DED45E85F4DDC19FB24B8 /* CrownLockWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = F356F5067924E2E6E3E0FD8E /* CrownLockWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -102,6 +104,7 @@
 /* Begin PBXFileReference section */
 		01974E35BDBEA7B0B4C7849F /* LockGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LockGameView.swift; sourceTree = "<group>"; };
 		0B28922CD1B5E0A0FF42FC7C /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		0C92D3E76EA3895AA4992D07 /* Achievement+Milestones.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Achievement+Milestones.swift"; sourceTree = "<group>"; };
 		1720D952C9F18E315D2429FA /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		1971C1E0CF644BF9DB1E08FF /* LockCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LockCard.swift; sourceTree = "<group>"; };
 		1A05396313FCFB3F398900F4 /* GameProgressTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameProgressTests.swift; sourceTree = "<group>"; };
@@ -208,6 +211,7 @@
 			isa = PBXGroup;
 			children = (
 				52BD0FFFF60448D8B6395816 /* Achievement.swift */,
+				0C92D3E76EA3895AA4992D07 /* Achievement+Milestones.swift */,
 				6967492A27B4FB920EB4540E /* AchievementBadge.swift */,
 				E835092F69C7810E8251DEAD /* AppSettings.swift */,
 				50D9066FB88D99CA17432A25 /* CrackRecord.swift */,
@@ -381,6 +385,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				6CB233276F149469D55F1D27 /* Achievement+Milestones.swift in Sources */,
 				A85E4ADCFF55721F5EFB8707 /* Achievement.swift in Sources */,
 				925250C52A0D8CC3881A537F /* AchievementBadge.swift in Sources */,
 				FDD61E3467E4108D71882354 /* AchievementsListView.swift in Sources */,
@@ -413,6 +418,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C3A52DA95A36B0B0F21BA1D9 /* Achievement+Milestones.swift in Sources */,
 				755781B330301F2FE2F7AACA /* Achievement.swift in Sources */,
 				89E1B3FC33E6D8C2B9742749 /* AchievementBadge.swift in Sources */,
 				BCE3D0632F440E727A23D085 /* AchievementsView.swift in Sources */,

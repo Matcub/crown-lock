@@ -4,18 +4,38 @@ extension GameProgress {
     /// The highest level cracked so far, or 0.
     var highestLevel: Int { records.keys.max() ?? 0 }
 
-    /// Achievements earned so far, oldest first.
+    /// Every achievement earned so far, levels first.
     var earnedAchievements: [Achievement] {
-        Achievement.all(through: highestLevel).filter { records[$0.level] != nil }
+        Achievement.Kind.allCases.flatMap { earned($0) }
     }
 
-    /// The next milestone to aim for.
-    var nextAchievement: Achievement { Achievement.next(after: highestLevel) }
+    /// Achievements of one kind earned so far, oldest first. Streak badges
+    /// come from your best streak, so missing a day never takes one away.
+    func earned(_ kind: Achievement.Kind) -> [Achievement] {
+        switch kind {
+        case .level:
+            Achievement.all(.level, through: highestLevel).filter { records[$0.threshold] != nil }
+        case .streak:
+            Achievement.all(.streak, through: bestDailyStreak)
+        }
+    }
 
-    /// How far you are from the last milestone to the next, from 0 to 1.
-    var progressToNextAchievement: Double {
-        let start = Achievement.previous(atOrBefore: highestLevel)?.level ?? 0
-        let end = nextAchievement.level
-        return Double(highestLevel - start) / Double(end - start)
+    /// The next milestone of a kind to aim for.
+    func nextAchievement(_ kind: Achievement.Kind) -> Achievement {
+        Achievement.next(kind, after: kind == .level ? highestLevel : bestDailyStreak)
+    }
+
+    /// How close you are to the next milestone, from 0 to 1. For levels it
+    /// runs from the previous milestone; for streaks it's your current
+    /// streak, since that's the one that has to get there.
+    func progressToNext(_ kind: Achievement.Kind, today: DayKey = .today()) -> Double {
+        let next = nextAchievement(kind)
+        switch kind {
+        case .level:
+            let start = Achievement.previous(.level, atOrBefore: highestLevel)?.threshold ?? 0
+            return Double(highestLevel - start) / Double(next.threshold - start)
+        case .streak:
+            return min(1, Double(dailyStreak(today: today)) / Double(next.threshold))
+        }
     }
 }

@@ -22,7 +22,8 @@ struct StatsView: View {
                     } label: {
                         LabeledContent("Earned", value: "\(progress.earnedAchievements.count)")
                     }
-                    nextAchievementRow(progress)
+                    nextAchievementRow(progress, kind: .level)
+                    nextAchievementRow(progress, kind: .streak)
                 }
 
                 Section("Daily locks") {
@@ -57,17 +58,19 @@ struct StatsView: View {
         }
     }
 
-    private func nextAchievementRow(_ progress: GameProgress) -> some View {
-        let next = progress.nextAchievement
+    private func nextAchievementRow(_ progress: GameProgress, kind: Achievement.Kind) -> some View {
+        let next = progress.nextAchievement(kind)
 
         return HStack(spacing: 14) {
             AchievementBadge(achievement: next, earned: false, size: 36)
             VStack(alignment: .leading, spacing: 4) {
                 Text("Next: \(next.title)")
                     .font(.subheadline.weight(.semibold))
-                ProgressView(value: progress.progressToNextAchievement)
-                    .tint(next.tier.color)
-                Text("Crack level \(next.level)")
+                ProgressView(value: progress.progressToNext(kind))
+                    .tint(next.color)
+                Text(kind == .streak
+                     ? "\(next.goal) · now \(progress.dailyStreak()) days"
+                     : next.goal)
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

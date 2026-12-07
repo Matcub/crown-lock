@@ -13,12 +13,12 @@ struct UnlockedBanner: View {
                     .foregroundStyle(.secondary)
                 Text(achievement.title)
                     .font(.footnote.bold())
-                    .foregroundStyle(achievement.tier.color)
+                    .foregroundStyle(achievement.color)
             }
             Spacer(minLength: 0)
         }
         .padding(8)
-        .background(achievement.tier.color.opacity(0.15), in: .rect(cornerRadius: 12))
+        .background(achievement.color.opacity(0.15), in: .rect(cornerRadius: 12))
         .accessibilityElement(children: .combine)
         .accessibilityLabel("Achievement unlocked: \(achievement.title)")
     }

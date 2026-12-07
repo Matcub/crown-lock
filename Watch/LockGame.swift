@@ -121,16 +121,25 @@ final class LockGame {
         case .level(let level):
             let firstTime = store.progress.records[level] == nil
             store.record(CrackRecord(level: level, seconds: elapsed, strikes: strikes, date: .now))
-            if firstTime, let achievement = Achievement.forLevel(level) {
-                unlocked = achievement
-                // A second, distinct tap after the success haptic.
-                Task {
-                    try? await Task.sleep(for: .milliseconds(700))
-                    play(.notification)
-                }
-            }
+            if firstTime { celebrate(Achievement.milestone(.level, at: level)) }
         case .daily(let day):
+            let bestBefore = store.progress.bestDailyStreak
             store.recordDaily(DailyRecord(day: day, tier: tier, seconds: elapsed, strikes: strikes))
+            let bestAfter = store.progress.bestDailyStreak
+            if let reached = Achievement.previous(.streak, atOrBefore: bestAfter),
+               reached.threshold > bestBefore {
+                celebrate(reached)
+            }
+        }
+    }
+
+    /// Shows a newly earned achievement, with a second haptic after the success one.
+    private func celebrate(_ achievement: Achievement?) {
+        guard let achievement else { return }
+        unlocked = achievement
+        Task {
+            try? await Task.sleep(for: .milliseconds(700))
+            play(.notification)
         }
     }
 

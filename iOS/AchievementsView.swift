@@ -1,47 +1,41 @@
 import SwiftUI
 
-/// Every milestone earned so far, plus the next few to aim for.
+/// Every achievement earned so far, plus the next ones to aim for.
 struct AchievementsView: View {
     @Environment(ProgressStore.self) private var store
 
     var body: some View {
         let progress = store.progress
-        let earned = progress.earnedAchievements
-        let upcoming = upcomingAchievements(after: progress.highestLevel, count: 3)
 
         List {
             Section("Up next") {
-                ForEach(upcoming) { achievement in
-                    AchievementRow(achievement: achievement, earned: false)
+                ForEach(Achievement.Kind.allCases, id: \.self) { kind in
+                    AchievementRow(achievement: progress.nextAchievement(kind), earned: false)
                 }
             }
 
-            Section {
-                if earned.isEmpty {
-                    Text("Crack your first lock on your Apple Watch to earn one.")
-                        .foregroundStyle(.secondary)
-                } else {
-                    // Newest first.
-                    ForEach(earned.reversed()) { achievement in
-                        AchievementRow(achievement: achievement, earned: true)
-                    }
-                }
-            } header: {
-                Text("Earned · \(earned.count)")
-            }
+            earnedSection(title: "Levels", achievements: progress.earned(.level),
+                          empty: "Crack your first lock on your Apple Watch to earn one.")
+            earnedSection(title: "Daily streaks", achievements: progress.earned(.streak),
+                          empty: "Crack the daily lock 3 days in a row to earn one.")
         }
         .navigationTitle("Achievements")
     }
 
-    private func upcomingAchievements(after level: Int, count: Int) -> [Achievement] {
-        var result: [Achievement] = []
-        var last = level
-        while result.count < count {
-            let next = Achievement.next(after: last)
-            result.append(next)
-            last = next.level
+    private func earnedSection(title: String, achievements: [Achievement], empty: String) -> some View {
+        Section {
+            if achievements.isEmpty {
+                Text(empty)
+                    .foregroundStyle(.secondary)
+            } else {
+                // Newest first.
+                ForEach(achievements.reversed()) { achievement in
+                    AchievementRow(achievement: achievement, earned: true)
+                }
+            }
+        } header: {
+            Text("\(title) · \(achievements.count)")
         }
-        return result
     }
 }
 
@@ -56,7 +50,7 @@ private struct AchievementRow: View {
                 Text(achievement.title)
                     .font(.headline)
                     .foregroundStyle(earned ? .primary : .secondary)
-                Text(earned ? achievement.detail : "Crack level \(achievement.level)")
+                Text(earned ? achievement.detail : achievement.goal)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }

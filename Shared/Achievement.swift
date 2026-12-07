@@ -1,86 +1,66 @@
 import Foundation
 
-/// A badge for cracking a milestone level.
+/// A badge for reaching a milestone: cracking a level, or keeping a daily
+/// streak going.
 ///
-/// Achievements aren't stored anywhere: one is earned when its level is in
-/// `GameProgress.records`, so they sync and reset along with progress.
-/// Levels never end, and neither do milestones: past the named ones there's
-/// one every 100 levels.
+/// Achievements aren't stored anywhere. They're worked out from
+/// `GameProgress`, so they sync and reset along with it. Both kinds go on
+/// forever: past the named milestones there's one every 100 levels and
+/// one for every year of streak.
 struct Achievement: Identifiable, Hashable, Sendable {
-    let level: Int
+    enum Kind: String, Sendable, CaseIterable {
+        /// Earned by cracking level `threshold`.
+        case level
+        /// Earned by a daily streak of `threshold` days.
+        case streak
+    }
+
+    let kind: Kind
+    let threshold: Int
     let title: String
     let detail: String
     let symbol: String
 
-    var id: Int { level }
-    var tier: LockTier { .forLevel(level) }
+    var id: String { "\(kind.rawValue)-\(threshold)" }
 
-    /// The achievement for cracking exactly `level`, if it's a milestone.
-    static func forLevel(_ level: Int) -> Achievement? {
-        if let named = named[level] { return named }
-        guard level > lastNamedLevel, level.isMultiple(of: 100) else { return nil }
-        return Achievement(level: level,
-                           title: "Level \(level)",
-                           detail: "Cracked level \(level)",
-                           symbol: level.isMultiple(of: 500) ? "crown.fill" : "trophy.fill")
+    /// What it takes to earn this one.
+    var goal: String {
+        switch kind {
+        case .level: "Crack level \(threshold.formatted())"
+        case .streak: "Reach a \(threshold)-day streak"
+        }
     }
 
-    /// Every milestone from level 1 through `level`, in order.
-    static func all(through level: Int) -> [Achievement] {
-        guard level >= 1 else { return [] }
-        return (1...level).compactMap(forLevel)
+    /// The milestone at exactly `value`, if there is one.
+    static func milestone(_ kind: Kind, at value: Int) -> Achievement? {
+        switch kind {
+        case .level: levelMilestone(at: value)
+        case .streak: streakMilestone(at: value)
+        }
     }
 
-    /// The first milestone after `level`. There's always one.
-    static func next(after level: Int) -> Achievement {
-        var candidate = max(level, 0) + 1
+    /// Every milestone from 1 through `value`, in order.
+    static func all(_ kind: Kind, through value: Int) -> [Achievement] {
+        guard value >= 1 else { return [] }
+        return (1...value).compactMap { milestone(kind, at: $0) }
+    }
+
+    /// The first milestone after `value`. There's always one.
+    static func next(_ kind: Kind, after value: Int) -> Achievement {
+        var candidate = max(value, 0) + 1
         while true {
-            if let achievement = forLevel(candidate) { return achievement }
+            if let achievement = milestone(kind, at: candidate) { return achievement }
             candidate += 1
         }
     }
 
-    /// The milestone at or before `level`, if any.
-    static func previous(atOrBefore level: Int) -> Achievement? {
-        var candidate = level
+    /// The last milestone at or before `value`, if any.
+    static func previous(_ kind: Kind, atOrBefore value: Int) -> Achievement? {
+        var candidate = value
         while candidate >= 1 {
-            if let achievement = forLevel(candidate) { return achievement }
+            if let achievement = milestone(kind, at: candidate) { return achievement }
             candidate -= 1
         }
         return nil
     }
-
-    // MARK: - Named milestones
-
-    private static let named: [Int: Achievement] = {
-        var list = [
-            Achievement(level: 1, title: "First Crack",
-                        detail: "Cracked your first lock", symbol: "lock.open.fill"),
-            Achievement(level: 25, title: "Quarter Century",
-                        detail: "Cracked level 25", symbol: "star.fill"),
-            Achievement(level: 100, title: "Centurion",
-                        detail: "Cracked level 100", symbol: "rosette"),
-            Achievement(level: 150, title: "Deep Vault",
-                        detail: "Cracked level 150", symbol: "sparkles"),
-            Achievement(level: 200, title: "Double Century",
-                        detail: "Cracked level 200", symbol: "medal.fill"),
-            Achievement(level: 211, title: "Maximum Security",
-                        detail: "Cracked a lock at the hardest settings", symbol: "bolt.shield.fill"),
-            Achievement(level: 250, title: "Safecracker",
-                        detail: "Cracked level 250", symbol: "flame.fill"),
-            Achievement(level: 1000, title: "Legend of the Vault",
-                        detail: "Cracked level 1,000", symbol: "infinity"),
-        ]
-        // Finishing each tier before Vault, which never ends.
-        for tier in LockTier.allCases {
-            guard let count = tier.levelCount else { continue }
-            list.append(Achievement(level: tier.firstLevel + count - 1,
-                                    title: "\(tier.name) Cleared",
-                                    detail: "Cracked every \(tier.name) lock",
-                                    symbol: tier.symbol))
-        }
-        return Dictionary(list.map { ($0.level, $0) }, uniquingKeysWith: { first, _ in first })
-    }()
-
-    private static let lastNamedLevel = 250
 }

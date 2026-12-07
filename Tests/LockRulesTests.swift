@@ -40,6 +40,7 @@ struct LockRulesTests {
     }
 
     @Test func difficultyPlateausAt211() {
+        #expect(LockRules.hardestLevel == 211)
         let hardest = LockRules.forLevel(211)
         #expect(LockRules.forLevel(210) != hardest.with(level: 210))
         #expect(LockRules.forLevel(5_000) == hardest.with(level: 5_000))

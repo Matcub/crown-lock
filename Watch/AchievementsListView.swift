@@ -1,30 +1,36 @@
 import SwiftUI
 
-/// Achievements on the watch: the next one to aim for, then everything earned.
+/// Achievements on the watch: what's next, then everything earned.
 struct AchievementsListView: View {
     @Environment(ProgressStore.self) private var store
 
     var body: some View {
         let progress = store.progress
-        let next = progress.nextAchievement
-        let earned = progress.earnedAchievements
 
         List {
             Section("Next") {
-                row(next, earned: false, detail: "Crack level \(next.level)")
-            }
-            Section("Earned · \(earned.count)") {
-                if earned.isEmpty {
-                    Text("Crack your first lock to earn one.")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                }
-                ForEach(earned.reversed()) { achievement in
-                    row(achievement, earned: true, detail: achievement.detail)
+                ForEach(Achievement.Kind.allCases, id: \.self) { kind in
+                    let next = progress.nextAchievement(kind)
+                    row(next, earned: false, detail: next.goal)
                 }
             }
+            earnedSection("Levels", progress.earned(.level), empty: "Crack your first lock to earn one.")
+            earnedSection("Streaks", progress.earned(.streak), empty: "Crack 3 dailies in a row to earn one.")
         }
         .navigationTitle("Achievements")
+    }
+
+    private func earnedSection(_ title: String, _ achievements: [Achievement], empty: String) -> some View {
+        Section("\(title) · \(achievements.count)") {
+            if achievements.isEmpty {
+                Text(empty)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+            ForEach(achievements.reversed()) { achievement in
+                row(achievement, earned: true, detail: achievement.detail)
+            }
+        }
     }
 
     private func row(_ achievement: Achievement, earned: Bool, detail: String) -> some View {

@@ -5,7 +5,7 @@ import Foundation
 /// Levels never end. Every setting only gets harder (the timer is fair per
 /// pin: it never gives you more seconds per pin than the level before), and
 /// each one steps up at a different level, so something tightens every few
-/// levels instead of everything jumping at once. Past roughly level 210 every
+/// levels instead of everything jumping at once. From `hardestLevel` on, every
 /// setting has reached its hardest value and levels stay at that difficulty.
 /// Tiers (`LockTier`) just name stretches of levels.
 struct LockRules: Hashable, Sendable {
@@ -36,6 +36,22 @@ struct LockRules: Hashable, Sendable {
     let timeLimit: TimeInterval?
 
     var tier: LockTier { .forLevel(level) }
+
+    /// The first level where every setting is at its hardest (211 today).
+    /// Worked out from the rules, so it follows any change to the curve.
+    static let hardestLevel: Int = {
+        let hardest = forLevel(1_000_000)
+        var level = 1
+        while !forLevel(level).hasSameSettings(as: hardest) { level += 1 }
+        return level
+    }()
+
+    /// Whether two levels play the same, ignoring the level number.
+    func hasSameSettings(as other: LockRules) -> Bool {
+        pinCount == other.pinCount && dialSize == other.dialSize
+            && decoysPerPin == other.decoysPerPin && warmZone == other.warmZone
+            && timeLimit == other.timeLimit
+    }
 
     static func forLevel(_ level: Int) -> LockRules {
         let level = max(level, 1)
