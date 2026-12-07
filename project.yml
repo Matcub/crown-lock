@@ -1,0 +1,59 @@
+name: CrownLock
+options:
+  bundleIdPrefix: com.mateypetkov
+  deploymentTarget:
+    iOS: "18.0"
+    watchOS: "11.0"
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: S4L2837866
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  CrownLock:
+    type: application
+    platform: iOS
+    sources: [iOS, Shared]
+    dependencies:
+      - target: CrownLockWatch
+    # iCloud backup needs a paid Apple Developer Program team; personal
+    # (free) teams can't sign the iCloud capability. To turn it on:
+    #   1. uncomment the `entitlements` block below
+    #   2. add ICLOUD to SWIFT_ACTIVE_COMPILATION_CONDITIONS in settings
+    #   3. run `xcodegen generate`
+    # entitlements:
+    #   path: iOS/CrownLock.entitlements
+    #   properties:
+    #     com.apple.developer.ubiquity-kvstore-identifier: $(TeamIdentifierPrefix)$(CFBundleIdentifier)
+    info:
+      path: iOS/Info.plist
+      properties:
+        CFBundleDisplayName: Crown Lock
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mateypetkov.crownlock
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited)  # add ICLOUD here to enable iCloud backup
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1"
+  CrownLockWatch:
+    type: application
+    platform: watchOS
+    sources: [Watch, Shared]
+    info:
+      path: Watch/Info.plist
+      properties:
+        CFBundleDisplayName: Crown Lock
+        WKApplication: true
+        WKCompanionAppBundleIdentifier: com.mateypetkov.crownlock
+        WKRunsIndependentlyOfCompanionApp: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mateypetkov.crownlock.watchkitapp
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SKIP_INSTALL: YES
