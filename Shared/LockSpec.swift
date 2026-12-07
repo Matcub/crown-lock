@@ -10,6 +10,8 @@ struct LockSpec: Hashable, Sendable, Identifiable {
     }
 
     let kind: Kind
+    /// 0 for the first try; each "Try again" gets a new combination.
+    let attempt: Int
     let rules: LockRules
     let combination: [Int]
     /// decoys[i] are the false gates for pin i.
@@ -25,21 +27,29 @@ struct LockSpec: Hashable, Sendable, Identifiable {
         }
     }
 
-    static func make(level: Int) -> LockSpec {
-        make(kind: .level(level), rules: .forLevel(level),
+    static func make(level: Int, attempt: Int = 0) -> LockSpec {
+        make(kind: .level(level), attempt: attempt, rules: .forLevel(level),
              seed: UInt64(level) &* 0x9E37_79B9_7F4A_7C15)
     }
 
     /// The daily lock uses the rules of the level you're on, so it gets
     /// harder as you progress.
-    static func daily(_ day: DayKey, playerLevel: Int) -> LockSpec {
+    static func daily(_ day: DayKey, playerLevel: Int, attempt: Int = 0) -> LockSpec {
         let rules = LockRules.forLevel(playerLevel)
         let seed = (UInt64(day.value) &* 0xD1B5_4A32_D192_ED03) ^ UInt64(rules.level)
-        return make(kind: .daily(day), rules: rules, seed: seed)
+        return make(kind: .daily(day), attempt: attempt, rules: rules, seed: seed)
     }
 
-    private static func make(kind: Kind, rules: LockRules, seed: UInt64) -> LockSpec {
-        var rng = SplitMix64(seed: seed)
+    /// The same lock with a fresh combination, for "Try again".
+    func nextAttempt() -> LockSpec {
+        switch kind {
+        case .level(let level): .make(level: level, attempt: attempt + 1)
+        case .daily(let day): .daily(day, playerLevel: rules.level, attempt: attempt + 1)
+        }
+    }
+
+    private static func make(kind: Kind, attempt: Int, rules: LockRules, seed: UInt64) -> LockSpec {
+        var rng = SplitMix64(seed: seed &+ UInt64(attempt) &* 0xA24B_AED4_963E_E407)
         let size = rules.dialSize
         var combination: [Int] = []
         var decoys: [[Int]] = []
@@ -59,7 +69,8 @@ struct LockSpec: Hashable, Sendable, Identifiable {
             decoys.append(pinDecoys)
             previous = target
         }
-        return LockSpec(kind: kind, rules: rules, combination: combination, decoys: decoys)
+        return LockSpec(kind: kind, attempt: attempt, rules: rules,
+                        combination: combination, decoys: decoys)
     }
 
     private static func pick(in size: Int, awayFrom taken: [Int], minGap: Int, rng: inout SplitMix64) -> Int {

@@ -10,9 +10,21 @@ struct LockSpecTests {
         let repeats = (2...1_000).filter {
             LockSpec.make(level: $0).combination == LockSpec.make(level: $0 - 1).combination
         }
-        withKnownIssue("Seeds of neighbouring levels overlap in SplitMix64") {
-            #expect(repeats.isEmpty)
-        }
+        #expect(repeats.isEmpty)
+    }
+
+    @Test func retriesGetANewCombinationThatBothDevicesAgreeOn() {
+        let first = LockSpec.make(level: 30)
+        let retry = first.nextAttempt()
+        #expect(retry.attempt == 1)
+        #expect(retry.rules == first.rules)
+        #expect(retry.combination != first.combination)
+        #expect(retry == LockSpec.make(level: 30, attempt: 1))
+
+        let day = DayKey(value: 2026_12_07)
+        let daily = LockSpec.daily(day, playerLevel: 30)
+        #expect(daily.nextAttempt().combination != daily.combination)
+        #expect(daily.nextAttempt() == LockSpec.daily(day, playerLevel: 30, attempt: 1))
     }
 
     @Test func dailyLocksAreDeterministic() {

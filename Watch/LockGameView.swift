@@ -126,7 +126,8 @@ struct LockGameView: View {
                 GlassGroup(spacing: 4) {
                     VStack(spacing: 6) {
                         Button("Try again", systemImage: "arrow.counterclockwise") {
-                            game = LockGame(spec: spec)
+                            // A new combination, so a retry can't reuse what you found.
+                            game = LockGame(spec: game.spec.nextAttempt())
                         }
                         .primaryGlassButtonStyle()
                         .tint(game.tier.color)
