@@ -6,11 +6,13 @@ struct GameProgress: Codable, Equatable, Sendable {
     var records: [Int: CrackRecord] = [:]
     /// Cracked daily locks keyed by day (yyyymmdd).
     var dailies: [Int: DailyRecord] = [:]
-    /// Bumped on reset. The side with the newer epoch wins outright,
-    /// so a reset on one device isn't undone by the other's old data.
-    var epoch: Date = .now
+    /// Set when progress is reset. The side with the newer epoch wins
+    /// outright, so a reset on one device isn't undone by the other's old
+    /// data. Progress that was never reset starts in the distant past, so a
+    /// fresh install merges with the other device instead of wiping it.
+    var epoch: Date = .distantPast
 
-    init(records: [Int: CrackRecord] = [:], dailies: [Int: DailyRecord] = [:], epoch: Date = .now) {
+    init(records: [Int: CrackRecord] = [:], dailies: [Int: DailyRecord] = [:], epoch: Date = .distantPast) {
         self.records = records
         self.dailies = dailies
         self.epoch = epoch
@@ -21,7 +23,7 @@ struct GameProgress: Codable, Equatable, Sendable {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         records = try c.decodeIfPresent([Int: CrackRecord].self, forKey: .records) ?? [:]
         dailies = try c.decodeIfPresent([Int: DailyRecord].self, forKey: .dailies) ?? [:]
-        epoch = try c.decodeIfPresent(Date.self, forKey: .epoch) ?? .now
+        epoch = try c.decodeIfPresent(Date.self, forKey: .epoch) ?? .distantPast
     }
 
     // MARK: Campaign

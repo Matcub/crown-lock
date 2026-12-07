@@ -49,6 +49,15 @@ struct GameProgressTests {
         #expect(reset.merged(with: old).crackedCount == 0)
     }
 
+    @Test func freshInstallDoesNotWipeTheOtherDevice() {
+        var phone = GameProgress(epoch: Date(timeIntervalSinceNow: -7 * 86_400))
+        for level in 1...40 { phone.record(crack(level)) }
+        let freshWatch = GameProgress()
+        let watchAfter = freshWatch.merged(with: phone)
+        #expect(watchAfter.crackedCount == 40)
+        #expect(phone.merged(with: watchAfter).crackedCount == 40)
+    }
+
     @Test func streakCountsBackFromToday() {
         var progress = GameProgress()
         for value in [2026_12_03, 2026_12_04, 2026_12_05, 2026_12_06] { progress.recordDaily(daily(value)) }

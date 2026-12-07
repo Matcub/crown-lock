@@ -23,16 +23,16 @@ final class ProgressStore: NSObject {
     @ObservationIgnored private var cloudObserver: (any NSObjectProtocol)?
     #endif
 
-    // v2: the 100-level campaign. Bumping the key starts everyone from level 1;
-    // a fresh save also has a newer epoch, so old data arriving from the other
-    // device or iCloud loses the merge instead of restoring the old levels.
-    nonisolated private static let progressKey = "progress.v2"
+    // v3: 100 tiers. Saves under an older key are reset once on upgrade
+    // (see `loadProgress`), so everyone starts again from level 1.
+    nonisolated private static let progressKey = "progress.v3"
+    nonisolated private static let legacyProgressKeys = ["progress.v1", "progress.v2"]
     nonisolated private static let settingsKey = "settings.v1"
     nonisolated private static let progressContextKey = "progress"
     nonisolated private static let settingsContextKey = "settings"
 
     override init() {
-        progress = Self.load(GameProgress.self, key: Self.progressKey) ?? GameProgress()
+        progress = Self.loadProgress()
         settings = Self.load(AppSettings.self, key: Self.settingsKey) ?? AppSettings()
         super.init()
 
@@ -166,6 +166,22 @@ final class ProgressStore: NSObject {
 
     // MARK: - Storage helpers
 
+    /// The saved progress. A save from an older version is replaced by a
+    /// reset stamped now, which beats the old data on the other device and
+    /// in iCloud. With no save at all (a fresh install) progress starts
+    /// empty and undated, so it merges with whatever the other device has.
+    private static func loadProgress() -> GameProgress {
+        if let saved = load(GameProgress.self, key: progressKey) { return saved }
+        let defaults = UserDefaults.standard
+        guard legacyProgressKeys.contains(where: { defaults.data(forKey: $0) != nil }) else {
+            return GameProgress()
+        }
+        let reset = GameProgress(epoch: .now)
+        save(reset, key: progressKey)
+        legacyProgressKeys.forEach(defaults.removeObject(forKey:))
+        return reset
+    }
+
     private static func load<T: Decodable>(_ type: T.Type, key: String) -> T? {
         guard let data = UserDefaults.standard.data(forKey: key) else { return nil }
         return try? JSONDecoder().decode(type, from: data)
@@ -229,7 +245,7 @@ extension ProgressStore {
         cloud.set(data, forKey: Self.cloudKey)
     }
 
-    nonisolated fileprivate static var cloudKey: String { "progress.v2" }
+    nonisolated fileprivate static var cloudKey: String { "progress.v3" }
 }
 #endif
 
