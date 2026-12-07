@@ -29,7 +29,7 @@ struct LockRules: Hashable, Sendable {
     let pinCount: Int
     /// Numbers on the dial (0..<dialSize).
     let dialSize: Int
-    /// False gates per pin that feel like the real one.
+    /// False gates per pin. They click and bump like the real one, only lighter.
     let decoysPerPin: Int
     /// How far (in numbers) from a gate you start feeling clicks.
     let warmZone: Int
@@ -45,6 +45,12 @@ struct LockRules: Hashable, Sendable {
         while !forLevel(level).hasSameSettings(as: hardest) { level += 1 }
         return level
     }()
+
+    /// The same settings with no time limit, for practice.
+    func withoutTimer() -> LockRules {
+        LockRules(level: level, pinCount: pinCount, dialSize: dialSize,
+                  decoysPerPin: decoysPerPin, warmZone: warmZone, timeLimit: nil)
+    }
 
     /// Whether two levels play the same, ignoring the level number.
     func hasSameSettings(as other: LockRules) -> Bool {

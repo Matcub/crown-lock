@@ -6,6 +6,8 @@ struct HomeView: View {
     @State private var activeLock: LockSpec?
     /// Refreshed when the app comes back, so the daily rolls over at midnight.
     @State private var today = DayKey.today()
+    /// The tutorial opens by itself once, for someone who hasn't played.
+    @AppStorage(TutorialState.offeredKey) private var tutorialOffered = false
 
     var body: some View {
         let progress = store.progress
@@ -24,12 +26,8 @@ struct HomeView: View {
                     activeLock = .daily(today, playerLevel: level)
                 }
 
-                NavigationLink {
-                    AchievementsListView()
-                } label: {
-                    Label("Achievements · \(progress.earnedAchievements.count)", systemImage: "trophy.fill")
-                }
-                .secondaryGlassButtonStyle()
+                moreActions(level: level, achievements: progress.earnedAchievements.count,
+                            canReplay: progress.crackedCount > 0)
             }
             .frame(maxWidth: .infinity)
         }
@@ -39,6 +37,44 @@ struct HomeView: View {
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { today = .today() }
+        }
+        .task {
+            guard !tutorialOffered, !TutorialState.isDone, store.progress.highestLevel == 0 else { return }
+            tutorialOffered = true
+            activeLock = .tutorial()
+        }
+    }
+
+    /// Secondary actions, grouped so their glass renders together.
+    private func moreActions(level: Int, achievements: Int, canReplay: Bool) -> some View {
+        GlassGroup(spacing: 4) {
+            VStack(spacing: 6) {
+                NavigationLink {
+                    AchievementsListView()
+                } label: {
+                    Label("Achievements · \(achievements)", systemImage: "trophy.fill")
+                }
+                .secondaryGlassButtonStyle()
+
+                Button("Practice", systemImage: "target") {
+                    activeLock = .practice(playerLevel: level)
+                }
+                .secondaryGlassButtonStyle()
+
+                if canReplay {
+                    NavigationLink {
+                        ReplayListView()
+                    } label: {
+                        Label("Replay", systemImage: "arrow.counterclockwise")
+                    }
+                    .secondaryGlassButtonStyle()
+                }
+
+                Button("How to play", systemImage: "questionmark.circle") {
+                    activeLock = .tutorial()
+                }
+                .secondaryGlassButtonStyle()
+            }
         }
     }
 

@@ -7,6 +7,10 @@ struct LockSpec: Hashable, Sendable, Identifiable {
         case level(Int)
         /// Today's lock, at the difficulty of the level the player is on.
         case daily(DayKey)
+        /// A random lock at your level with no timer or strike limit. Not saved.
+        case practice(seed: Int)
+        /// The guided first lock. Not saved.
+        case tutorial
     }
 
     let kind: Kind
@@ -24,6 +28,17 @@ struct LockSpec: Hashable, Sendable, Identifiable {
         switch kind {
         case .level(let level): "Level \(level)"
         case .daily: "Daily"
+        case .practice: "Practice"
+        case .tutorial: "Tutorial"
+        }
+    }
+
+    /// Whether three wrong guesses end the lock. Practice and the tutorial
+    /// let you keep trying.
+    var hasStrikeLimit: Bool {
+        switch kind {
+        case .level, .daily: true
+        case .practice, .tutorial: false
         }
     }
 
@@ -40,11 +55,26 @@ struct LockSpec: Hashable, Sendable, Identifiable {
         return make(kind: .daily(day), attempt: attempt, rules: rules, seed: seed)
     }
 
+    /// A random lock at `playerLevel`'s difficulty, without the timer.
+    static func practice(playerLevel: Int, seed: Int = .random(in: 1...Int(Int32.max))) -> LockSpec {
+        make(kind: .practice(seed: seed), attempt: 0, rules: LockRules.forLevel(playerLevel).withoutTimer(),
+             seed: UInt64(seed) &* 0xBF58_476D_1CE4_E5B9)
+    }
+
+    /// Two pins on a small dial with wide click zones and nothing else.
+    static func tutorial(attempt: Int = 0) -> LockSpec {
+        let rules = LockRules(level: 1, pinCount: 2, dialSize: 20, decoysPerPin: 0,
+                              warmZone: 4, timeLimit: nil)
+        return make(kind: .tutorial, attempt: attempt, rules: rules, seed: 0x7475_746F_7269_616C)
+    }
+
     /// The same lock with a fresh combination, for "Try again".
     func nextAttempt() -> LockSpec {
         switch kind {
         case .level(let level): .make(level: level, attempt: attempt + 1)
         case .daily(let day): .daily(day, playerLevel: rules.level, attempt: attempt + 1)
+        case .practice: .practice(playerLevel: rules.level)
+        case .tutorial: .tutorial(attempt: attempt + 1)
         }
     }
 

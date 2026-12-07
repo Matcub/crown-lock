@@ -73,14 +73,16 @@ struct DialView: View {
     private var simulatorFeelColor: Color {
         switch feel {
         case .silent: .clear
-        case .warm: .orange.opacity(0.6)
-        case .gate: .green
+        case .warm(real: true): .orange
+        case .warm(real: false): .orange.opacity(0.35)
+        case .gate(real: true): .green
+        case .gate(real: false): .yellow
         }
     }
     #endif
 }
 
 #Preview {
-    DialView(number: 23, size: 60, tint: LockTier.forLevel(100).color, feel: .warm)
+    DialView(number: 23, size: 60, tint: LockTier.forLevel(100).color, feel: .warm(real: true))
         .padding()
 }

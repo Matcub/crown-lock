@@ -54,3 +54,27 @@ struct LockSpecTests {
         #expect(circularDistance(0, 20, size: 40) == 20)
     }
 }
+
+struct PracticeAndTutorialTests {
+    @Test func practiceMatchesYourLevelWithoutATimer() {
+        let spec = LockSpec.practice(playerLevel: 80, seed: 7)
+        #expect(spec.rules.pinCount == LockRules.forLevel(80).pinCount)
+        #expect(spec.rules.timeLimit == nil)
+        #expect(!spec.hasStrikeLimit)
+        #expect(spec == LockSpec.practice(playerLevel: 80, seed: 7))
+    }
+
+    @Test func tutorialIsSmallAndForgiving() {
+        let spec = LockSpec.tutorial()
+        #expect(spec.rules.pinCount == 2)
+        #expect(spec.rules.decoysPerPin == 0)
+        #expect(spec.rules.timeLimit == nil)
+        #expect(!spec.hasStrikeLimit)
+        #expect(spec.nextAttempt().combination != spec.combination)
+    }
+
+    @Test func campaignAndDailyKeepTheStrikeLimit() {
+        #expect(LockSpec.make(level: 3).hasStrikeLimit)
+        #expect(LockSpec.daily(DayKey(value: 2026_12_07), playerLevel: 3).hasStrikeLimit)
+    }
+}

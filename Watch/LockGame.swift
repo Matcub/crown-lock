@@ -17,8 +17,28 @@ final class LockGame {
     }
 
     /// What the player is feeling right now (shown visually in the simulator,
-    /// which can't play haptics).
-    enum Feel { case silent, warm, gate }
+    /// which can't play haptics). Near the real number everything is
+    /// stronger than near a decoy, so a careful player can tell them apart.
+    enum Feel: Equatable {
+        case silent
+        /// Inside a click zone.
+        case warm(real: Bool)
+        /// Exactly on a gate.
+        case gate(real: Bool)
+
+        /// watchOS has no haptic strength setting, so strength comes from
+        /// picking stronger built-in patterns. Decoys keep the original light
+        /// click and bump; the real number gets the stronger ones.
+        var haptic: WKHapticType? {
+            switch self {
+            case .silent: nil
+            case .warm(real: true): .start
+            case .warm(real: false): .click
+            case .gate(real: true): .notification
+            case .gate(real: false): .directionUp
+            }
+        }
+    }
 
     let spec: LockSpec
     private let startDate = Date()
@@ -37,6 +57,8 @@ final class LockGame {
     private(set) var elapsed: TimeInterval = 0
     /// A milestone this crack earned for the first time.
     private(set) var unlocked: Achievement?
+    /// A short line for the result screen, like "New best time".
+    private(set) var note: String?
 
     init(spec: LockSpec, store: ProgressStore = .shared) {
         self.spec = spec
@@ -71,7 +93,7 @@ final class LockGame {
             }
         } else {
             strikes += 1
-            if strikes >= LockRules.maxStrikes {
+            if spec.hasStrikeLimit && strikes >= LockRules.maxStrikes {
                 fail("Too many strikes")
             } else {
                 play(.failure)
@@ -98,18 +120,25 @@ final class LockGame {
         guard phase == .playing else { return }
 
         updateFeel()
-        switch feel {
-        case .gate: play(.directionUp)
-        case .warm: play(.click)
-        case .silent: break
-        }
+        if let haptic = feel.haptic { play(haptic) }
     }
 
     private func updateFeel() {
-        let nearest = currentGates
+        let toReal = circularDistance(dialNumber, spec.combination[pinIndex], size: dialSize)
+        let toDecoy = spec.decoys[pinIndex]
             .map { circularDistance(dialNumber, $0, size: dialSize) }
             .min() ?? .max
-        feel = nearest == 0 ? .gate : (nearest <= spec.rules.warmZone ? .warm : .silent)
+        // Click zones never overlap (decoys are generated apart), so the
+        // nearer gate decides.
+        let real = toReal <= toDecoy
+        let nearest = min(toReal, toDecoy)
+        if nearest == 0 {
+            feel = .gate(real: real)
+        } else if nearest <= spec.rules.warmZone {
+            feel = .warm(real: real)
+        } else {
+            feel = .silent
+        }
     }
 
     private func crack() {
@@ -119,9 +148,13 @@ final class LockGame {
         play(.success)
         switch spec.kind {
         case .level(let level):
-            let firstTime = store.progress.records[level] == nil
+            let previousBest = store.progress.records[level]?.seconds
             store.record(CrackRecord(level: level, seconds: elapsed, strikes: strikes, date: .now))
-            if firstTime { celebrate(Achievement.milestone(.level, at: level)) }
+            if let previousBest {
+                note = elapsed < previousBest ? "New best time" : "Best: \(formatSeconds(previousBest))"
+            } else {
+                celebrate(Achievement.milestone(.level, at: level))
+            }
         case .daily(let day):
             let bestBefore = store.progress.bestDailyStreak
             store.recordDaily(DailyRecord(day: day, tier: tier, seconds: elapsed, strikes: strikes))
@@ -130,6 +163,11 @@ final class LockGame {
                reached.threshold > bestBefore {
                 celebrate(reached)
             }
+        case .practice:
+            break
+        case .tutorial:
+            TutorialState.markDone()
+            note = "Later locks add decoys. They click and bump too, but lighter than the real number."
         }
     }
 

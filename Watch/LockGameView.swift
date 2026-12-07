@@ -23,6 +23,8 @@ struct LockGameView: View {
                     LockResultView(phase: game.phase,
                                    tier: game.tier,
                                    unlocked: game.unlocked,
+                                   note: game.note,
+                                   isPractice: spec.kind != .tutorial && !spec.hasStrikeLimit,
                                    retry: {
                                        // A new combination, so a retry can't reuse what you found.
                                        game = LockGame(spec: game.spec.nextAttempt())
@@ -57,9 +59,12 @@ struct LockGameView: View {
                 .accessibilityAddTraits(.isButton)
                 .accessibilityHint("Sets the current number as the next pin")
 
-            Text("Turn the Crown · tap to set")
+            Text(hint)
                 .font(.footnote)
                 .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .contentTransition(.opacity)
+                .animation(.smooth, value: hint)
         }
         // The Crown drives the dial only while playing, so it can scroll the result.
         // `.focusable()` must come before `.digitalCrownRotation()`. Focus is
@@ -75,6 +80,18 @@ struct LockGameView: View {
                               sensitivity: .low,
                               isContinuous: true,
                               isHapticFeedbackEnabled: false)
+    }
+
+    /// The tutorial coaches you from what you're feeling; other locks keep
+    /// the short reminder.
+    private var hint: String {
+        guard spec.kind == .tutorial else { return "Turn the Crown · tap to set" }
+        switch game.feel {
+        case .silent:
+            return game.pinIndex == 0 ? "Turn the Crown slowly until you feel taps" : "One down! Find the next one"
+        case .warm: return "Taps mean you're close. Keep going slowly"
+        case .gate: return "That strong buzz is the number. Tap the dial"
+        }
     }
 
     private var statusBar: some View {

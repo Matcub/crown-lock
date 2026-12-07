@@ -6,6 +6,10 @@ struct LockResultView: View {
     let phase: LockGame.Phase
     let tier: LockTier
     let unlocked: Achievement?
+    /// A short line under the time, like "New best time".
+    var note: String?
+    /// Practice offers another lock instead of finishing.
+    var isPractice = false
     let retry: () -> Void
     let done: () -> Void
 
@@ -20,12 +24,30 @@ struct LockResultView: View {
                     .font(.headline)
                 Text(formatSeconds(seconds))
                     .font(.title3.monospacedDigit())
+                if let note {
+                    Text(note)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                }
                 if let unlocked {
                     UnlockedBanner(achievement: unlocked)
                 }
-                Button("Done", action: done)
-                    .primaryGlassButtonStyle()
-                    .tint(tier.color)
+                if isPractice {
+                    GlassGroup(spacing: 4) {
+                        VStack(spacing: 6) {
+                            Button("Another lock", systemImage: "arrow.triangle.2.circlepath", action: retry)
+                                .primaryGlassButtonStyle()
+                                .tint(tier.color)
+                            Button("Done", action: done)
+                                .secondaryGlassButtonStyle()
+                        }
+                    }
+                } else {
+                    Button("Done", action: done)
+                        .primaryGlassButtonStyle()
+                        .tint(tier.color)
+                }
             case .failed(let reason):
                 Image(systemName: "lock.fill")
                     .font(.title)
