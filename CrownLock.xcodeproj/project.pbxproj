@@ -15,6 +15,7 @@
 		1ED11ACF4B2FE7E879B939C5 /* tickDecoy.wav in Resources */ = {isa = PBXBuildFile; fileRef = BBF21F40AEDA9CA268B14855 /* tickDecoy.wav */; };
 		1F2D66A46B0C717485BCCA87 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = E835092F69C7810E8251DEAD /* AppSettings.swift */; };
 		20325E6D4C22DEEEB553D713 /* LockTier.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDFFDE69E5B1811D0C8422CB /* LockTier.swift */; };
+		24AE1FD7F27769449361602F /* ReminderPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 001B9B410F4207D92F6F550E /* ReminderPlan.swift */; };
 		264A9D6A3453B2F4DE87540B /* SoundPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE8B5C376C804C59DCE48807 /* SoundPlayer.swift */; };
 		2C0D777110F46FC953642E11 /* LockSpecTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30F37E5D4FB0DB69791560F6 /* LockSpecTests.swift */; };
 		3003D02A1D0F250EE8459B6A /* DailyRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = A18EB5CD7B922D95D9AC923D /* DailyRecord.swift */; };
@@ -28,6 +29,7 @@
 		4322AA40188CBD0ACEFDDF48 /* VaultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 981C7D3219C0A6607617E623 /* VaultView.swift */; };
 		481A20070F781022B541D569 /* CrackRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50D9066FB88D99CA17432A25 /* CrackRecord.swift */; };
 		4BA313383DB53FC8270FB705 /* DailyCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9100AD91AAFECFA702080C9 /* DailyCard.swift */; };
+		4BEEEC93C3959D2E1FF55584 /* ReminderPlanTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D151D514F12C7C030272716 /* ReminderPlanTests.swift */; };
 		5307016C2BEE53AB425668C1 /* DailySection.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0362C3063300D4DDA4D6F3D /* DailySection.swift */; };
 		5692F19FBA0BBC9A78FF30BF /* SplitMix64.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2728FE5F99F875FCDA1061BF /* SplitMix64.swift */; };
 		56BFCA26A99DD76C0B0A7411 /* gateDecoy.wav in Resources */ = {isa = PBXBuildFile; fileRef = C863789CC650DE4743D142AC /* gateDecoy.wav */; };
@@ -58,6 +60,7 @@
 		90D17E32DC3CB0523E2FDF18 /* LockGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01974E35BDBEA7B0B4C7849F /* LockGameView.swift */; };
 		913F7E68FE77524A4AA9C677 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1720D952C9F18E315D2429FA /* Assets.xcassets */; };
 		925250C52A0D8CC3881A537F /* AchievementBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6967492A27B4FB920EB4540E /* AchievementBadge.swift */; };
+		9906A6B9C542BE495CB90CFA /* ReminderPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 001B9B410F4207D92F6F550E /* ReminderPlan.swift */; };
 		9C69C3EC26F7D4EA167D73C5 /* pinSet.wav in Resources */ = {isa = PBXBuildFile; fileRef = 78D99F7040A9925B018D4162 /* pinSet.wav */; };
 		A1CA13FB874426851B2A5E26 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FDBDF82DF91EFC56462DD684 /* Assets.xcassets */; };
 		A85E4ADCFF55721F5EFB8707 /* Achievement.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52BD0FFFF60448D8B6395816 /* Achievement.swift */; };
@@ -120,6 +123,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		001B9B410F4207D92F6F550E /* ReminderPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderPlan.swift; sourceTree = "<group>"; };
 		01974E35BDBEA7B0B4C7849F /* LockGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LockGameView.swift; sourceTree = "<group>"; };
 		0B28922CD1B5E0A0FF42FC7C /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		0C92D3E76EA3895AA4992D07 /* Achievement+Milestones.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Achievement+Milestones.swift"; sourceTree = "<group>"; };
@@ -155,6 +159,7 @@
 		8F1E6B5D833599C2FD3C26A9 /* TierStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TierStyle.swift; sourceTree = "<group>"; };
 		981C7D3219C0A6607617E623 /* VaultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VaultView.swift; sourceTree = "<group>"; };
 		9ACFD42C5106FC26627F54BD /* gateReal.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = gateReal.wav; sourceTree = "<group>"; };
+		9D151D514F12C7C030272716 /* ReminderPlanTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderPlanTests.swift; sourceTree = "<group>"; };
 		A18EB5CD7B922D95D9AC923D /* DailyRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyRecord.swift; sourceTree = "<group>"; };
 		B8AA88D77236406593E57F32 /* ProgressStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressStore.swift; sourceTree = "<group>"; };
 		BBF21F40AEDA9CA268B14855 /* tickDecoy.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = tickDecoy.wav; sourceTree = "<group>"; };
@@ -281,6 +286,7 @@
 				B8AA88D77236406593E57F32 /* ProgressStore.swift */,
 				1A38581B701B27D7AAFCAF02 /* ProgressStore+Cloud.swift */,
 				88AC7326890BDCC0055353DA /* ProgressStore+WatchSync.swift */,
+				001B9B410F4207D92F6F550E /* ReminderPlan.swift */,
 				EBEFFBBEEBFC42989B482FDF /* ReminderScheduler.swift */,
 				2728FE5F99F875FCDA1061BF /* SplitMix64.swift */,
 				8F1E6B5D833599C2FD3C26A9 /* TierStyle.swift */,
@@ -297,6 +303,7 @@
 				CB59DB48CFE86ECF09BA6594 /* LockRulesTests.swift */,
 				30F37E5D4FB0DB69791560F6 /* LockSpecTests.swift */,
 				EAA63894F8905330A07D04D7 /* LockTierTests.swift */,
+				9D151D514F12C7C030272716 /* ReminderPlanTests.swift */,
 			);
 			path = Tests;
 			sourceTree = "<group>";
@@ -442,6 +449,7 @@
 				5E0F00C0F8C7631546CD7395 /* LockRulesTests.swift in Sources */,
 				2C0D777110F46FC953642E11 /* LockSpecTests.swift in Sources */,
 				57902758ABF84EB1CE9A3D21 /* LockTierTests.swift in Sources */,
+				4BEEEC93C3959D2E1FF55584 /* ReminderPlanTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -475,6 +483,7 @@
 				19AC0A1C596382BA4341CAE4 /* ProgressStore+Cloud.swift in Sources */,
 				04B897C5536BE64841A59F4C /* ProgressStore+WatchSync.swift in Sources */,
 				69B9A7D31261F50AE9F0CA8A /* ProgressStore.swift in Sources */,
+				24AE1FD7F27769449361602F /* ReminderPlan.swift in Sources */,
 				DEE5608D1AF0A85437150AE4 /* ReminderScheduler.swift in Sources */,
 				BCA016A3D2B8C2F3E94A2498 /* ReplayListView.swift in Sources */,
 				264A9D6A3453B2F4DE87540B /* SoundPlayer.swift in Sources */,
@@ -512,6 +521,7 @@
 				0A81BFEFAF669E60E24288E3 /* ProgressStore+Cloud.swift in Sources */,
 				3F22DAC6A19BEAF854A06EE2 /* ProgressStore+WatchSync.swift in Sources */,
 				F5201042740BDB7E4982A729 /* ProgressStore.swift in Sources */,
+				9906A6B9C542BE495CB90CFA /* ReminderPlan.swift in Sources */,
 				F663AD1CC6CD42D9C1FD6F8E /* ReminderScheduler.swift in Sources */,
 				609B1FC2A4E7F1771E246FCA /* SettingsView.swift in Sources */,
 				5692F19FBA0BBC9A78FF30BF /* SplitMix64.swift in Sources */,

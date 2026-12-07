@@ -16,6 +16,7 @@ struct SettingsView: View {
                     if settings.remindersEnabled {
                         DatePicker("Remind me at", selection: reminderTimeBinding,
                                    displayedComponents: .hourAndMinute)
+                        Toggle("Streak rescue", systemImage: "flame", isOn: streakNudgeBinding)
                     }
                 } header: {
                     Text("Reminders")
@@ -33,9 +34,18 @@ struct SettingsView: View {
                     } else {
                         Text("""
                         One reminder a day until you crack the daily lock. Days you've already cracked are \
-                        skipped. It shows up on your Apple Watch too.
+                        skipped. Streak rescue adds a last call in the evening when a streak would end that \
+                        night. Reminders show up on your Apple Watch too.
                         """)
                     }
+                }
+
+                Section {
+                    Toggle("Sound effects", systemImage: "speaker.wave.2", isOn: soundBinding)
+                } header: {
+                    Text("Apple Watch")
+                } footer: {
+                    Text("Ticks and thunks on the watch speaker, on top of the haptics. Off in silent mode.")
                 }
 
                 if ProgressStore.iCloudBuildEnabled {
@@ -136,6 +146,22 @@ struct SettingsView: View {
                 $0.reminderHour = parts.hour ?? 19
                 $0.reminderMinute = parts.minute ?? 0
             }
+        }
+    }
+
+    private var streakNudgeBinding: Binding<Bool> {
+        Binding {
+            store.settings.streakNudgeEnabled
+        } set: { isOn in
+            store.updateSettings { $0.streakNudgeEnabled = isOn }
+        }
+    }
+
+    private var soundBinding: Binding<Bool> {
+        Binding {
+            store.settings.soundEnabled
+        } set: { isOn in
+            store.updateSettings { $0.soundEnabled = isOn }
         }
     }
 

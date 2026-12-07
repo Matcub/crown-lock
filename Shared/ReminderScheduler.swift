@@ -1,15 +1,12 @@
 import Foundation
 import UserNotifications
 
-/// Schedules one reminder per day for the next week, skipping days whose
-/// daily lock is already cracked. Rebuilt whenever progress or settings change.
+/// Schedules what `ReminderPlan` asks for. Rebuilt whenever progress or
+/// settings change.
 ///
 /// Both the iPhone and the watch schedule with the same identifiers, so the
 /// watch shows one reminder even when the iPhone forwards its own.
 enum ReminderScheduler {
-    private static let prefix = "daily-lock-"
-    private static let daysAhead = 7
-
     static func isAuthorized() async -> Bool {
         let status = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
         return status == .authorized || status == .provisional
@@ -28,43 +25,18 @@ enum ReminderScheduler {
         let center = UNUserNotificationCenter.current()
         let ours = await center.pendingNotificationRequests()
             .map(\.identifier)
-            .filter { $0.hasPrefix(prefix) }
+            .filter { $0.hasPrefix(ReminderPlan.dailyPrefix) || $0.hasPrefix(ReminderPlan.nudgePrefix) }
         center.removePendingNotificationRequests(withIdentifiers: ours)
 
         guard settings.remindersEnabled, await requestAuthorization() else { return }
 
-        let calendar = Calendar.current
-        let today = DayKey.today()
-        let streak = progress.dailyStreak(today: today)
-        let tier = LockRules.forLevel(progress.nextLevel).tier
-
-        for offset in 0..<daysAhead {
-            guard let day = today.adding(days: offset),
-                  progress.daily(for: day) == nil else { continue }
-
-            var when = DateComponents()
-            when.year = day.year
-            when.month = day.month
-            when.day = day.day
-            when.hour = settings.reminderHour
-            when.minute = settings.reminderMinute
-            guard let fireDate = calendar.date(from: when), fireDate > .now else { continue }
-
+        for reminder in ReminderPlan.reminders(settings: settings, progress: progress) {
             let content = UNMutableNotificationContent()
-            content.title = "Your daily lock is ready"
-            if offset == 0 && streak > 0 {
-                content.body = "Crack today's \(tier.name) lock to keep your \(streak)-day streak."
-            } else {
-                content.body = "A new \(tier.name) lock is waiting on your wrist."
-            }
+            content.title = reminder.title
+            content.body = reminder.body
             content.sound = .default
-
-            let request = UNNotificationRequest(
-                identifier: prefix + String(day.value),
-                content: content,
-                trigger: UNCalendarNotificationTrigger(dateMatching: when, repeats: false)
-            )
-            try? await center.add(request)
+            let trigger = UNCalendarNotificationTrigger(dateMatching: reminder.when, repeats: false)
+            try? await center.add(UNNotificationRequest(identifier: reminder.id, content: content, trigger: trigger))
         }
     }
 }
