@@ -4,17 +4,21 @@ import SwiftUI
 /// at the same difficulty and keeps your best time.
 struct ReplayListView: View {
     @Environment(ProgressStore.self) private var store
-
-    /// Navigating by value builds the lock only when you pick a level.
-    private struct Replay: Hashable {
-        let level: Int
-    }
+    /// The lock being replayed. Built once on tap, so its combination stays
+    /// put while you play.
+    @State private var activeLock: LockSpec?
 
     var body: some View {
         let records = store.progress.sortedRecords.reversed()
 
+        // This screen is pushed by a view-destination link, so a value link
+        // here never found its destination and taps did nothing. Pushing
+        // from state works the same way Home's locks do.
         List(records) { record in
-            NavigationLink(value: Replay(level: record.level)) {
+            Button {
+                // A new combination, so replays aren't from memory.
+                activeLock = .make(level: record.level, attempt: .random(in: 1...999_999))
+            } label: {
                 VStack(alignment: .leading, spacing: 1) {
                     Text("Level \(record.level)")
                         .font(.headline)
@@ -26,9 +30,8 @@ struct ReplayListView: View {
             .accessibilityHint("Plays this level again with a new combination")
         }
         .navigationTitle("Replay")
-        .navigationDestination(for: Replay.self) { replay in
-            // A new combination, so replays aren't from memory.
-            LockGameView(spec: .make(level: replay.level, attempt: .random(in: 1...999_999)))
+        .navigationDestination(item: $activeLock) { spec in
+            LockGameView(spec: spec)
         }
         .overlay {
             if store.progress.records.isEmpty {
